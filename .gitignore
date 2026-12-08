@@ -1,0 +1,33 @@
+# course data and handouts, unzip project2_data.zip into the repo root
+train.csv
+validation.csv
+test.csv
+sample_submission.csv
+*.zip
+project2.pdf
+
+# adapter weights and copies of the base tokenizer (adapters stay local)
+*.safetensors
+*.bin
+*.pt
+*.pth
+**/adapter/tokenizer.json
+smoke/
+submission_v1_backup.csv
+
+# caches and large logs
+.cache/
+logs/
+wandb/
+nohup.out
+*.out
+
+__pycache__/
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.DS_Store
+.companion/

@@ -1,0 +1,11 @@
+{
+  "n": 300,
+  "invalid": 0,
+  "max_gen_tokens": 107,
+  "seconds": 20.9,
+  "lora_params": 946176,
+  "all": 0.97,
+  "easy": 0.97,
+  "medium": 0.99,
+  "hard": 0.95
+}

@@ -1,0 +1,300 @@
+{"id": "validation_0000", "expression": "69 - 41", "difficulty": "easy", "completion": "69 - 41 = 28\nFINAL: 28", "prediction": 28, "gen_tokens": 17}
+{"id": "validation_0001", "expression": "17 * 9", "difficulty": "medium", "completion": "10 * 9 = 90\n7 * 9 = 63\n90 + 63 = 153\nFINAL: 153", "prediction": 153, "gen_tokens": 38}
+{"id": "validation_0002", "expression": "79 - 78", "difficulty": "easy", "completion": "79 - 78 = 1\nFINAL: 1", "prediction": 1, "gen_tokens": 15}
+{"id": "validation_0003", "expression": "66 * 78 - 26", "difficulty": "hard", "completion": "60 * 70 = 4200\n6 * 8 = 48\n4200 + 48 = 4248\n60 * 9 = 540\n4248 + 540 = 4788\n4788 - 26 = 4762\nFINAL: 4762", "prediction": 4762, "gen_tokens": 87}
+{"id": "validation_0004", "expression": "50 + 8 * 9", "difficulty": "medium", "completion": "8 * 9 = 72\n50 + 72 = 122\nFINAL: 122", "prediction": 122, "gen_tokens": 28}
+{"id": "validation_0005", "expression": "31 + 89", "difficulty": "easy", "completion": "31 + 89 = 120\nFINAL: 120", "prediction": 120, "gen_tokens": 19}
+{"id": "validation_0006", "expression": "(75 - 23) * 7", "difficulty": "hard", "completion": "75 - 23 = 52\n50 * 7 = 350\n2 * 7 = 14\n350 + 14 = 364\nFINAL: 364", "prediction": 364, "gen_tokens": 51}
+{"id": "validation_0007", "expression": "25 + 47", "difficulty": "easy", "completion": "25 + 47 = 72\nFINAL: 72", "prediction": 72, "gen_tokens": 17}
+{"id": "validation_0008", "expression": "22 + 45", "difficulty": "easy", "completion": "22 + 45 = 67\nFINAL: 67", "prediction": 67, "gen_tokens": 17}
+{"id": "validation_0009", "expression": "39 * 64 - 29", "difficulty": "hard", "completion": "30 * 60 = 1800\n9 * 60 = 540\n1800 + 540 = 2340\n30 * 4 = 120\n9 * 4 = 36\n120 + 36 = 156\n2340 + 156 = 2496\n2496 - 29 = 2467\nFINAL: 2467", "prediction": 2467, "gen_tokens": 112}
+{"id": "validation_0010", "expression": "42 * 7", "difficulty": "medium", "completion": "40 * 7 = 280\n2 * 7 = 14\n280 + 14 = 294\nFINAL: 294", "prediction": 294, "gen_tokens": 40}
+{"id": "validation_0011", "expression": "86 + 5 * 7", "difficulty": "medium", "completion": "5 * 7 = 35\n86 + 35 = 121\nFINAL: 121", "prediction": 121, "gen_tokens": 28}
+{"id": "validation_0012", "expression": "24 * 3", "difficulty": "medium", "completion": "20 * 3 = 60\n4 * 3 = 12\n60 + 12 = 72\nFINAL: 72", "prediction": 72, "gen_tokens": 36}
+{"id": "validation_0013", "expression": "49 + 2 * 4", "difficulty": "medium", "completion": "2 * 4 = 8\n49 + 8 = 57\nFINAL: 57", "prediction": 57, "gen_tokens": 24}
+{"id": "validation_0014", "expression": "(99 - 42) * 8", "difficulty": "hard", "completion": "99 - 42 = 57\n50 * 8 = 400\n7 * 8 = 56\n400 + 56 = 456\nFINAL: 456", "prediction": 456, "gen_tokens": 51}
+{"id": "validation_0015", "expression": "45 * 2", "difficulty": "medium", "completion": "40 * 2 = 80\n5 * 2 = 10\n80 + 10 = 90\nFINAL: 90", "prediction": 90, "gen_tokens": 36}
+{"id": "validation_0016", "expression": "15 * 8", "difficulty": "medium", "completion": "10 * 8 = 80\n5 * 8 = 40\n80 + 40 = 120\nFINAL: 120", "prediction": 120, "gen_tokens": 38}
+{"id": "validation_0017", "expression": "46 + 83", "difficulty": "easy", "completion": "46 + 83 = 129\nFINAL: 129", "prediction": 129, "gen_tokens": 19}
+{"id": "validation_0018", "expression": "(75 - 57) * 5", "difficulty": "hard", "completion": "75 - 57 = 18\n10 * 5 = 50\n8 * 5 = 40\n50 + 40 = 90\nFINAL: 90", "prediction": 90, "gen_tokens": 47}
+{"id": "validation_0019", "expression": "73 + 3 * 6", "difficulty": "medium", "completion": "3 * 6 = 18\n73 + 18 = 91\nFINAL: 91", "prediction": 91, "gen_tokens": 26}
+{"id": "validation_0020", "expression": "72 * 85 - 44", "difficulty": "hard", "completion": "70 * 80 = 5600\n2 * 80 = 160\n5600 + 160 = 5760\n70 * 5 = 350\n2 * 5 = 10\n350 + 10 = 360\n5760 + 360 = 6120\n6120 - 44 = 6076\nFINAL: 6076", "prediction": 6076, "gen_tokens": 112}
+{"id": "validation_0021", "expression": "(89 - 18) * 6", "difficulty": "hard", "completion": "89 - 18 = 71\n70 * 6 = 420\n1 * 6 = 6\n420 + 6 = 426\nFINAL: 426", "prediction": 426, "gen_tokens": 49}
+{"id": "validation_0022", "expression": "85 + 94", "difficulty": "easy", "completion": "85 + 94 = 179\nFINAL: 179", "prediction": 179, "gen_tokens": 19}
+{"id": "validation_0023", "expression": "84 - 13", "difficulty": "easy", "completion": "84 - 13 = 71\nFINAL: 71", "prediction": 71, "gen_tokens": 17}
+{"id": "validation_0024", "expression": "(65 - 19) * 9", "difficulty": "hard", "completion": "65 - 19 = 46\n40 * 9 = 360\n6 * 9 = 54\n360 + 54 = 414\nFINAL: 414", "prediction": 414, "gen_tokens": 51}
+{"id": "validation_0025", "expression": "22 + 5 * 6", "difficulty": "medium", "completion": "5 * 6 = 30\n22 + 30 = 52\nFINAL: 52", "prediction": 52, "gen_tokens": 26}
+{"id": "validation_0026", "expression": "39 + 65", "difficulty": "easy", "completion": "39 + 65 = 104\nFINAL: 104", "prediction": 104, "gen_tokens": 19}
+{"id": "validation_0027", "expression": "(65 - 33) * 5", "difficulty": "hard", "completion": "65 - 33 = 32\n30 * 5 = 150\n2 * 5 = 10\n150 + 10 = 160\nFINAL: 160", "prediction": 160, "gen_tokens": 51}
+{"id": "validation_0028", "expression": "92 * 3", "difficulty": "medium", "completion": "90 * 3 = 270\n2 * 3 = 6\n270 + 6 = 276\nFINAL: 276", "prediction": 276, "gen_tokens": 38}
+{"id": "validation_0029", "expression": "75 + 3 * 5", "difficulty": "medium", "completion": "3 * 5 = 15\n75 + 15 = 90\nFINAL: 90", "prediction": 90, "gen_tokens": 26}
+{"id": "validation_0030", "expression": "44 + 76", "difficulty": "easy", "completion": "44 + 76 = 120\nFINAL: 120", "prediction": 120, "gen_tokens": 19}
+{"id": "validation_0031", "expression": "(36 - 15) * 8", "difficulty": "hard", "completion": "36 - 15 = 21\n20 * 8 = 160\n1 * 8 = 8\n160 + 8 = 168\nFINAL: 168", "prediction": 168, "gen_tokens": 49}
+{"id": "validation_0032", "expression": "(99 - 52) * 7", "difficulty": "hard", "completion": "99 - 52 = 47\n40 * 7 = 280\n7 * 7 = 49\n280 + 49 = 329\nFINAL: 329", "prediction": 329, "gen_tokens": 51}
+{"id": "validation_0033", "expression": "(93 - 93) * 9", "difficulty": "hard", "completion": "93 - 93 = 0\n0 * 9 = 0\nFINAL: 0", "prediction": 0, "gen_tokens": 23}
+{"id": "validation_0034", "expression": "68 + 4 * 8", "difficulty": "medium", "completion": "4 * 8 = 32\n68 + 32 = 100\nFINAL: 100", "prediction": 100, "gen_tokens": 28}
+{"id": "validation_0035", "expression": "32 * 2", "difficulty": "medium", "completion": "30 * 2 = 60\n2 * 2 = 4\n60 + 4 = 64\nFINAL: 64", "prediction": 64, "gen_tokens": 34}
+{"id": "validation_0036", "expression": "46 - 38", "difficulty": "easy", "completion": "46 - 38 = 8\nFINAL: 8", "prediction": 8, "gen_tokens": 15}
+{"id": "validation_0037", "expression": "33 * 9", "difficulty": "medium", "completion": "30 * 9 = 270\n3 * 9 = 27\n270 + 27 = 297\nFINAL: 297", "prediction": 297, "gen_tokens": 40}
+{"id": "validation_0038", "expression": "79 + 87", "difficulty": "easy", "completion": "79 + 87 = 166\nFINAL: 166", "prediction": 166, "gen_tokens": 19}
+{"id": "validation_0039", "expression": "18 * 75 - 86", "difficulty": "hard", "completion": "10 * 70 = 700\n8 * 70 = 560\n700 + 560 = 1260\n10 * 5 = 50\n8 * 5 = 40\n50 + 40 = 90\n1260 + 90 = 1350\n1350 - 86 = 1264\nFINAL: 1264", "prediction": 1264, "gen_tokens": 106}
+{"id": "validation_0040", "expression": "13 * 67 - 84", "difficulty": "hard", "completion": "10 * 60 = 600\n3 * 60 = 180\n600 + 180 = 780\n10 * 7 = 70\n3 * 7 = 21\n70 + 21 = 91\n780 + 91 = 871\n871 - 84 = 787\nFINAL: 787", "prediction": 787, "gen_tokens": 100}
+{"id": "validation_0041", "expression": "96 + 3 * 3", "difficulty": "medium", "completion": "3 * 3 = 9\n96 + 9 = 105\nFINAL: 105", "prediction": 105, "gen_tokens": 26}
+{"id": "validation_0042", "expression": "16 * 61 - 38", "difficulty": "hard", "completion": "10 * 60 = 600\n6 * 60 = 360\n600 + 360 = 960\n10 * 1 = 10\n6 * 1 = 6\n10 + 6 = 16\n960 + 16 = 976\n976 - 38 = 938\nFINAL: 938", "prediction": 938, "gen_tokens": 98}
+{"id": "validation_0043", "expression": "65 + 97", "difficulty": "easy", "completion": "65 + 97 = 162\nFINAL: 162", "prediction": 162, "gen_tokens": 19}
+{"id": "validation_0044", "expression": "88 * 2", "difficulty": "medium", "completion": "80 * 2 = 160\n8 * 2 = 16\n160 + 16 = 176\nFINAL: 176", "prediction": 176, "gen_tokens": 40}
+{"id": "validation_0045", "expression": "11 * 49 - 65", "difficulty": "hard", "completion": "10 * 40 = 400\n1 * 40 = 40\n400 + 40 = 440\n10 * 9 = 90\n1 * 9 = 9\n90 + 9 = 99\n440 + 99 = 539\n539 - 65 = 474\nFINAL: 474", "prediction": 474, "gen_tokens": 96}
+{"id": "validation_0046", "expression": "40 * 95 - 50", "difficulty": "hard", "completion": "40 * 90 = 3600\n40 * 5 = 200\n3600 + 200 = 3800\n3800 - 50 = 3750\nFINAL: 3750", "prediction": 3750, "gen_tokens": 63}
+{"id": "validation_0047", "expression": "43 * 8", "difficulty": "medium", "completion": "40 * 8 = 320\n3 * 8 = 24\n320 + 24 = 344\nFINAL: 344", "prediction": 344, "gen_tokens": 40}
+{"id": "validation_0048", "expression": "13 * 8", "difficulty": "medium", "completion": "10 * 8 = 80\n3 * 8 = 24\n80 + 24 = 104\nFINAL: 104", "prediction": 104, "gen_tokens": 38}
+{"id": "validation_0049", "expression": "98 + 5 * 9", "difficulty": "medium", "completion": "5 * 9 = 45\n98 + 45 = 143\nFINAL: 143", "prediction": 143, "gen_tokens": 28}
+{"id": "validation_0050", "expression": "70 + 5 * 8", "difficulty": "medium", "completion": "5 * 8 = 40\n70 + 40 = 110\nFINAL: 110", "prediction": 110, "gen_tokens": 28}
+{"id": "validation_0051", "expression": "47 + 77", "difficulty": "easy", "completion": "47 + 77 = 124\nFINAL: 124", "prediction": 124, "gen_tokens": 19}
+{"id": "validation_0052", "expression": "57 + 69", "difficulty": "easy", "completion": "57 + 69 = 126\nFINAL: 126", "prediction": 126, "gen_tokens": 19}
+{"id": "validation_0053", "expression": "40 * 5", "difficulty": "medium", "completion": "40 * 5 = 200\nFINAL: 200", "prediction": 200, "gen_tokens": 18}
+{"id": "validation_0054", "expression": "26 * 2", "difficulty": "medium", "completion": "20 * 2 = 40\n6 * 2 = 12\n40 + 12 = 52\nFINAL: 52", "prediction": 52, "gen_tokens": 36}
+{"id": "validation_0055", "expression": "(82 - 62) * 8", "difficulty": "hard", "completion": "82 - 62 = 20\n20 * 8 = 160\nFINAL: 160", "prediction": 160, "gen_tokens": 29}
+{"id": "validation_0056", "expression": "59 - 15", "difficulty": "easy", "completion": "59 - 15 = 44\nFINAL: 44", "prediction": 44, "gen_tokens": 17}
+{"id": "validation_0057", "expression": "28 * 7", "difficulty": "medium", "completion": "20 * 7 = 140\n8 * 7 = 56\n140 + 56 = 196\nFINAL: 196", "prediction": 196, "gen_tokens": 40}
+{"id": "validation_0058", "expression": "39 * 6", "difficulty": "medium", "completion": "30 * 6 = 180\n9 * 6 = 54\n180 + 54 = 234\nFINAL: 234", "prediction": 234, "gen_tokens": 40}
+{"id": "validation_0059", "expression": "40 + 3 * 6", "difficulty": "medium", "completion": "3 * 6 = 18\n40 + 18 = 58\nFINAL: 58", "prediction": 58, "gen_tokens": 26}
+{"id": "validation_0060", "expression": "44 * 8", "difficulty": "medium", "completion": "40 * 8 = 320\n4 * 8 = 32\n320 + 32 = 352\nFINAL: 352", "prediction": 352, "gen_tokens": 40}
+{"id": "validation_0061", "expression": "(72 - 58) * 5", "difficulty": "hard", "completion": "72 - 58 = 14\n10 * 5 = 50\n4 * 5 = 20\n50 + 20 = 70\nFINAL: 70", "prediction": 70, "gen_tokens": 47}
+{"id": "validation_0062", "expression": "37 + 99", "difficulty": "easy", "completion": "37 + 99 = 136\nFINAL: 136", "prediction": 136, "gen_tokens": 19}
+{"id": "validation_0063", "expression": "28 - 18", "difficulty": "easy", "completion": "28 - 18 = 10\nFINAL: 10", "prediction": 10, "gen_tokens": 17}
+{"id": "validation_0064", "expression": "58 + 2 * 5", "difficulty": "medium", "completion": "2 * 5 = 10\n58 + 10 = 68\nFINAL: 68", "prediction": 68, "gen_tokens": 26}
+{"id": "validation_0065", "expression": "63 * 73 - 16", "difficulty": "hard", "completion": "60 * 70 = 4200\n3 * 70 = 210\n4200 + 210 = 4410\n60 * 3 = 180\n3 * 3 = 9\n180 + 9 = 189\n4410 + 189 = 4599\n4599 - 16 = 4583\nFINAL: 4583", "prediction": 4583, "gen_tokens": 110}
+{"id": "validation_0066", "expression": "56 * 78 - 25", "difficulty": "hard", "completion": "50 * 70 = 3500\n6 * 70 = 420\n3500 + 420 = 3920\n50 * 8 = 400\n6 * 8 = 48\n400 + 48 = 448\n3920 + 448 = 4368\n4368 - 25 = 4343\nFINAL: 4343", "prediction": 4343, "gen_tokens": 112}
+{"id": "validation_0067", "expression": "(84 - 11) * 4", "difficulty": "hard", "completion": "84 - 11 = 73\n70 * 4 = 280\n3 * 4 = 12\n280 + 12 = 292\nFINAL: 292", "prediction": 292, "gen_tokens": 51}
+{"id": "validation_0068", "expression": "27 * 56 - 19", "difficulty": "hard", "completion": "20 * 50 = 1000\n7 * 50 = 350\n1000 + 350 = 1350\n20 * 6 = 120\n7 * 6 = 42\n120 + 42 = 162\n1350 + 162 = 1512\n1512 - 19 = 1493\nFINAL: 1493", "prediction": 1493, "gen_tokens": 112}
+{"id": "validation_0069", "expression": "(66 - 41) * 5", "difficulty": "hard", "completion": "66 - 41 = 25\n20 * 5 = 100\n5 * 5 = 25\n100 + 25 = 125\nFINAL: 125", "prediction": 125, "gen_tokens": 51}
+{"id": "validation_0070", "expression": "84 - 57", "difficulty": "easy", "completion": "84 - 57 = 27\nFINAL: 27", "prediction": 27, "gen_tokens": 17}
+{"id": "validation_0071", "expression": "11 * 46 - 93", "difficulty": "hard", "completion": "10 * 40 = 400\n1 * 40 = 40\n400 + 40 = 440\n10 * 6 = 60\n1 * 6 = 6\n60 + 6 = 66\n440 + 66 = 506\n506 - 93 = 413\nFINAL: 413", "prediction": 413, "gen_tokens": 96}
+{"id": "validation_0072", "expression": "31 * 9", "difficulty": "medium", "completion": "30 * 9 = 270\n1 * 9 = 9\n270 + 9 = 279\nFINAL: 279", "prediction": 279, "gen_tokens": 38}
+{"id": "validation_0073", "expression": "(77 - 60) * 9", "difficulty": "hard", "completion": "77 - 60 = 17\n10 * 9 = 90\n7 * 9 = 63\n90 + 63 = 153\nFINAL: 153", "prediction": 153, "gen_tokens": 49}
+{"id": "validation_0074", "expression": "60 - 38", "difficulty": "easy", "completion": "60 - 38 = 22\nFINAL: 22", "prediction": 22, "gen_tokens": 17}
+{"id": "validation_0075", "expression": "21 * 7", "difficulty": "medium", "completion": "20 * 7 = 140\n1 * 7 = 7\n140 + 7 = 147\nFINAL: 147", "prediction": 147, "gen_tokens": 38}
+{"id": "validation_0076", "expression": "46 - 31", "difficulty": "easy", "completion": "46 - 31 = 15\nFINAL: 15", "prediction": 15, "gen_tokens": 17}
+{"id": "validation_0077", "expression": "62 - 50", "difficulty": "easy", "completion": "62 - 50 = 12\nFINAL: 12", "prediction": 12, "gen_tokens": 17}
+{"id": "validation_0078", "expression": "(75 - 54) * 2", "difficulty": "hard", "completion": "75 - 54 = 21\n20 * 2 = 40\n1 * 2 = 2\n40 + 2 = 42\nFINAL: 42", "prediction": 42, "gen_tokens": 45}
+{"id": "validation_0079", "expression": "12 + 74", "difficulty": "easy", "completion": "12 + 74 = 86\nFINAL: 86", "prediction": 86, "gen_tokens": 17}
+{"id": "validation_0080", "expression": "16 + 4 * 5", "difficulty": "medium", "completion": "4 * 5 = 20\n16 + 20 = 36\nFINAL: 36", "prediction": 36, "gen_tokens": 26}
+{"id": "validation_0081", "expression": "70 - 68", "difficulty": "easy", "completion": "70 - 68 = 2\nFINAL: 2", "prediction": 2, "gen_tokens": 15}
+{"id": "validation_0082", "expression": "45 - 30", "difficulty": "easy", "completion": "45 - 30 = 15\nFINAL: 15", "prediction": 15, "gen_tokens": 17}
+{"id": "validation_0083", "expression": "36 * 81 - 62", "difficulty": "hard", "completion": "30 * 80 = 2400\n6 * 80 = 480\n2400 + 480 = 2880\n30 * 1 = 30\n6 * 1 = 6\n30 + 6 = 36\n2880 + 36 = 2916\n2916 - 62 = 2854\nFINAL: 2854", "prediction": 2854, "gen_tokens": 106}
+{"id": "validation_0084", "expression": "45 + 88", "difficulty": "easy", "completion": "45 + 88 = 133\nFINAL: 133", "prediction": 133, "gen_tokens": 19}
+{"id": "validation_0085", "expression": "17 + 67", "difficulty": "easy", "completion": "17 + 67 = 84\nFINAL: 84", "prediction": 84, "gen_tokens": 17}
+{"id": "validation_0086", "expression": "40 + 92", "difficulty": "easy", "completion": "40 + 92 = 132\nFINAL: 132", "prediction": 132, "gen_tokens": 19}
+{"id": "validation_0087", "expression": "28 + 59", "difficulty": "easy", "completion": "28 + 59 = 87\nFINAL: 87", "prediction": 87, "gen_tokens": 17}
+{"id": "validation_0088", "expression": "65 + 2 * 9", "difficulty": "medium", "completion": "2 * 9 = 18\n65 + 18 = 83\nFINAL: 83", "prediction": 83, "gen_tokens": 26}
+{"id": "validation_0089", "expression": "97 - 40", "difficulty": "easy", "completion": "97 - 40 = 57\nFINAL: 57", "prediction": 57, "gen_tokens": 17}
+{"id": "validation_0090", "expression": "(90 - 36) * 8", "difficulty": "hard", "completion": "90 - 36 = 54\n50 * 8 = 400\n4 * 8 = 32\n400 + 32 = 432\nFINAL: 432", "prediction": 432, "gen_tokens": 51}
+{"id": "validation_0091", "expression": "43 - 39", "difficulty": "easy", "completion": "43 - 39 = 4\nFINAL: 4", "prediction": 4, "gen_tokens": 15}
+{"id": "validation_0092", "expression": "90 + 3 * 9", "difficulty": "medium", "completion": "3 * 9 = 27\n90 + 27 = 117\nFINAL: 117", "prediction": 117, "gen_tokens": 28}
+{"id": "validation_0093", "expression": "15 + 37", "difficulty": "easy", "completion": "15 + 37 = 52\nFINAL: 52", "prediction": 52, "gen_tokens": 17}
+{"id": "validation_0094", "expression": "31 + 54", "difficulty": "easy", "completion": "31 + 54 = 85\nFINAL: 85", "prediction": 85, "gen_tokens": 17}
+{"id": "validation_0095", "expression": "57 * 79 - 22", "difficulty": "hard", "completion": "50 * 70 = 3500\n7 * 70 = 490\n3500 + 490 = 3990\n50 * 9 = 450\n7 * 9 = 63\n450 + 63 = 513\n3990 + 513 = 4503\n4503 - 22 = 4481\nFINAL: 4481", "prediction": 4481, "gen_tokens": 112}
+{"id": "validation_0096", "expression": "57 + 95", "difficulty": "easy", "completion": "57 + 95 = 152\nFINAL: 152", "prediction": 152, "gen_tokens": 19}
+{"id": "validation_0097", "expression": "30 * 37 - 71", "difficulty": "hard", "completion": "30 * 30 = 900\n30 * 7 = 210\n900 + 210 = 1110\n1110 - 71 = 1039\nFINAL: 1039", "prediction": 1039, "gen_tokens": 61}
+{"id": "validation_0098", "expression": "31 + 48", "difficulty": "easy", "completion": "31 + 48 = 79\nFINAL: 79", "prediction": 79, "gen_tokens": 17}
+{"id": "validation_0099", "expression": "87 + 94", "difficulty": "easy", "completion": "87 + 94 = 181\nFINAL: 181", "prediction": 181, "gen_tokens": 19}
+{"id": "validation_0100", "expression": "45 * 4", "difficulty": "medium", "completion": "40 * 4 = 160\n5 * 4 = 20\n160 + 20 = 180\nFINAL: 180", "prediction": 180, "gen_tokens": 40}
+{"id": "validation_0101", "expression": "39 + 80", "difficulty": "easy", "completion": "39 + 80 = 119\nFINAL: 119", "prediction": 119, "gen_tokens": 19}
+{"id": "validation_0102", "expression": "52 + 6 * 8", "difficulty": "medium", "completion": "6 * 8 = 48\n52 + 48 = 100\nFINAL: 100", "prediction": 100, "gen_tokens": 28}
+{"id": "validation_0103", "expression": "72 + 3 * 7", "difficulty": "medium", "completion": "3 * 7 = 21\n72 + 21 = 93\nFINAL: 93", "prediction": 93, "gen_tokens": 26}
+{"id": "validation_0104", "expression": "(86 - 29) * 8", "difficulty": "hard", "completion": "86 - 29 = 57\n50 * 8 = 400\n7 * 8 = 56\n400 + 56 = 456\nFINAL: 456", "prediction": 456, "gen_tokens": 51}
+{"id": "validation_0105", "expression": "79 * 9", "difficulty": "medium", "completion": "70 * 9 = 630\n9 * 9 = 81\n630 + 81 = 711\nFINAL: 711", "prediction": 711, "gen_tokens": 40}
+{"id": "validation_0106", "expression": "21 * 62 - 88", "difficulty": "hard", "completion": "20 * 60 = 1200\n1 * 60 = 60\n1200 + 60 = 1260\n20 * 2 = 40\n1 * 2 = 2\n40 + 2 = 42\n1260 + 42 = 1202\n1202 - 88 = 1114\nFINAL: 1114", "prediction": 1114, "gen_tokens": 104}
+{"id": "validation_0107", "expression": "(53 - 34) * 8", "difficulty": "hard", "completion": "53 - 34 = 19\n10 * 8 = 80\n9 * 8 = 72\n80 + 72 = 152\nFINAL: 152", "prediction": 152, "gen_tokens": 49}
+{"id": "validation_0108", "expression": "78 * 97 - 68", "difficulty": "hard", "completion": "70 * 90 = 6300\n8 * 90 = 720\n6300 + 720 = 7020\n70 * 7 = 490\n8 * 7 = 56\n490 + 56 = 546\n7020 + 546 = 7566\n7566 - 68 = 7508\nFINAL: 7508", "prediction": 7508, "gen_tokens": 112}
+{"id": "validation_0109", "expression": "(65 - 38) * 5", "difficulty": "hard", "completion": "65 - 38 = 27\n20 * 5 = 100\n7 * 5 = 35\n100 + 35 = 135\nFINAL: 135", "prediction": 135, "gen_tokens": 51}
+{"id": "validation_0110", "expression": "83 - 81", "difficulty": "easy", "completion": "83 - 81 = 2\nFINAL: 2", "prediction": 2, "gen_tokens": 15}
+{"id": "validation_0111", "expression": "11 * 34 - 27", "difficulty": "hard", "completion": "10 * 30 = 300\n1 * 30 = 30\n300 + 30 = 330\n10 * 4 = 40\n1 * 4 = 4\n40 + 4 = 44\n330 + 44 = 374\n374 - 27 = 347\nFINAL: 347", "prediction": 347, "gen_tokens": 96}
+{"id": "validation_0112", "expression": "(65 - 20) * 2", "difficulty": "hard", "completion": "65 - 20 = 45\n40 * 2 = 80\n5 * 2 = 10\n80 + 10 = 90\nFINAL: 90", "prediction": 90, "gen_tokens": 47}
+{"id": "validation_0113", "expression": "(44 - 10) * 6", "difficulty": "hard", "completion": "44 - 10 = 34\n30 * 6 = 180\n4 * 6 = 24\n180 + 24 = 204\nFINAL: 204", "prediction": 204, "gen_tokens": 51}
+{"id": "validation_0114", "expression": "(65 - 45) * 8", "difficulty": "hard", "completion": "65 - 45 = 20\n20 * 8 = 160\nFINAL: 160", "prediction": 160, "gen_tokens": 29}
+{"id": "validation_0115", "expression": "49 + 75", "difficulty": "easy", "completion": "49 + 75 = 124\nFINAL: 124", "prediction": 124, "gen_tokens": 19}
+{"id": "validation_0116", "expression": "68 + 2 * 5", "difficulty": "medium", "completion": "2 * 5 = 10\n68 + 10 = 78\nFINAL: 78", "prediction": 78, "gen_tokens": 26}
+{"id": "validation_0117", "expression": "94 + 3 * 7", "difficulty": "medium", "completion": "3 * 7 = 21\n94 + 21 = 115\nFINAL: 115", "prediction": 115, "gen_tokens": 28}
+{"id": "validation_0118", "expression": "51 + 5 * 8", "difficulty": "medium", "completion": "5 * 8 = 40\n51 + 40 = 91\nFINAL: 91", "prediction": 91, "gen_tokens": 26}
+{"id": "validation_0119", "expression": "(67 - 45) * 8", "difficulty": "hard", "completion": "67 - 45 = 22\n20 * 8 = 160\n2 * 8 = 16\n160 + 16 = 176\nFINAL: 176", "prediction": 176, "gen_tokens": 51}
+{"id": "validation_0120", "expression": "13 * 35 - 31", "difficulty": "hard", "completion": "10 * 30 = 300\n3 * 30 = 90\n300 + 90 = 390\n10 * 5 = 50\n3 * 5 = 15\n50 + 15 = 65\n390 + 65 = 455\n455 - 31 = 424\nFINAL: 424", "prediction": 424, "gen_tokens": 98}
+{"id": "validation_0121", "expression": "33 + 42", "difficulty": "easy", "completion": "33 + 42 = 75\nFINAL: 75", "prediction": 75, "gen_tokens": 17}
+{"id": "validation_0122", "expression": "38 * 8", "difficulty": "medium", "completion": "30 * 8 = 240\n8 * 8 = 64\n240 + 64 = 304\nFINAL: 304", "prediction": 304, "gen_tokens": 40}
+{"id": "validation_0123", "expression": "35 * 9", "difficulty": "medium", "completion": "30 * 9 = 270\n5 * 9 = 45\n270 + 45 = 315\nFINAL: 315", "prediction": 315, "gen_tokens": 40}
+{"id": "validation_0124", "expression": "(48 - 14) * 7", "difficulty": "hard", "completion": "48 - 14 = 34\n30 * 7 = 210\n4 * 7 = 28\n210 + 28 = 238\nFINAL: 238", "prediction": 238, "gen_tokens": 51}
+{"id": "validation_0125", "expression": "71 - 47", "difficulty": "easy", "completion": "71 - 47 = 24\nFINAL: 24", "prediction": 24, "gen_tokens": 17}
+{"id": "validation_0126", "expression": "35 * 92 - 56", "difficulty": "hard", "completion": "30 * 90 = 2700\n5 * 90 = 450\n2700 + 450 = 3150\n30 * 2 = 60\n5 * 2 = 10\n60 + 10 = 70\n3150 + 70 = 3220\n3220 - 56 = 3164\nFINAL: 3164", "prediction": 3164, "gen_tokens": 108}
+{"id": "validation_0127", "expression": "61 * 68 - 36", "difficulty": "hard", "completion": "60 * 60 = 3600\n1 * 60 = 60\n3600 + 60 = 3660\n60 * 8 = 480\n1 * 8 = 8\n480 + 8 = 488\n3660 + 488 = 4148\n4148 - 36 = 4112\nFINAL: 4112", "prediction": 4112, "gen_tokens": 108}
+{"id": "validation_0128", "expression": "11 - 11", "difficulty": "easy", "completion": "11 - 11 = 0\nFINAL: 0", "prediction": 0, "gen_tokens": 15}
+{"id": "validation_0129", "expression": "34 + 86", "difficulty": "easy", "completion": "34 + 86 = 120\nFINAL: 120", "prediction": 120, "gen_tokens": 19}
+{"id": "validation_0130", "expression": "83 * 98 - 18", "difficulty": "hard", "completion": "80 * 90 = 7200\n3 * 90 = 270\n7200 + 270 = 7470\n80 * 8 = 640\n3 * 8 = 24\n640 + 24 = 664\n7470 + 664 = 8134\n8134 - 18 = 8116\nFINAL: 8116", "prediction": 8116, "gen_tokens": 112}
+{"id": "validation_0131", "expression": "35 * 44 - 34", "difficulty": "hard", "completion": "30 * 40 = 1200\n5 * 40 = 200\n1200 + 200 = 1400\n30 * 4 = 120\n5 * 4 = 20\n120 + 20 = 140\n1400 + 140 = 1540\n1540 - 34 = 1506\nFINAL: 1506", "prediction": 1506, "gen_tokens": 112}
+{"id": "validation_0132", "expression": "85 + 86", "difficulty": "easy", "completion": "85 + 86 = 171\nFINAL: 171", "prediction": 171, "gen_tokens": 19}
+{"id": "validation_0133", "expression": "66 * 3", "difficulty": "medium", "completion": "60 * 3 = 180\n6 * 3 = 18\n180 + 18 = 198\nFINAL: 198", "prediction": 198, "gen_tokens": 40}
+{"id": "validation_0134", "expression": "69 + 74", "difficulty": "easy", "completion": "69 + 74 = 143\nFINAL: 143", "prediction": 143, "gen_tokens": 19}
+{"id": "validation_0135", "expression": "73 * 9", "difficulty": "medium", "completion": "70 * 9 = 630\n3 * 9 = 27\n630 + 27 = 657\nFINAL: 657", "prediction": 657, "gen_tokens": 40}
+{"id": "validation_0136", "expression": "38 * 7", "difficulty": "medium", "completion": "30 * 7 = 210\n8 * 7 = 56\n210 + 56 = 266\nFINAL: 266", "prediction": 266, "gen_tokens": 40}
+{"id": "validation_0137", "expression": "36 * 82 - 50", "difficulty": "hard", "completion": "30 * 80 = 2400\n6 * 80 = 480\n2400 + 480 = 2880\n30 * 2 = 60\n6 * 2 = 12\n60 + 12 = 72\n2880 + 72 = 2952\n2952 - 50 = 2902\nFINAL: 2902", "prediction": 2902, "gen_tokens": 108}
+{"id": "validation_0138", "expression": "81 * 5", "difficulty": "medium", "completion": "80 * 5 = 400\n1 * 5 = 5\n400 + 5 = 405\nFINAL: 405", "prediction": 405, "gen_tokens": 38}
+{"id": "validation_0139", "expression": "40 + 4 * 9", "difficulty": "medium", "completion": "4 * 9 = 36\n40 + 36 = 76\nFINAL: 76", "prediction": 76, "gen_tokens": 26}
+{"id": "validation_0140", "expression": "76 - 37", "difficulty": "easy", "completion": "76 - 37 = 39\nFINAL: 39", "prediction": 39, "gen_tokens": 17}
+{"id": "validation_0141", "expression": "67 * 78 - 39", "difficulty": "hard", "completion": "60 * 70 = 4200\n7 * 70 = 490\n4200 + 490 = 4690\n60 * 8 = 480\n7 * 8 = 56\n480 + 56 = 536\n4690 + 536 = 5226\n5226 - 39 = 5187\nFINAL: 5187", "prediction": 5187, "gen_tokens": 112}
+{"id": "validation_0142", "expression": "59 * 6", "difficulty": "medium", "completion": "50 * 6 = 300\n9 * 6 = 54\n300 + 54 = 354\nFINAL: 354", "prediction": 354, "gen_tokens": 40}
+{"id": "validation_0143", "expression": "33 * 75 - 88", "difficulty": "hard", "completion": "30 * 70 = 2100\n3 * 70 = 210\n2100 + 210 = 2310\n30 * 5 = 150\n3 * 5 = 15\n150 + 15 = 165\n2310 + 165 = 2475\n2475 - 88 = 2387\nFINAL: 2387", "prediction": 2387, "gen_tokens": 112}
+{"id": "validation_0144", "expression": "(99 - 62) * 3", "difficulty": "hard", "completion": "99 - 62 = 37\n30 * 3 = 90\n7 * 3 = 21\n90 + 21 = 111\nFINAL: 111", "prediction": 111, "gen_tokens": 49}
+{"id": "validation_0145", "expression": "50 + 2 * 2", "difficulty": "medium", "completion": "2 * 2 = 4\n50 + 4 = 54\nFINAL: 54", "prediction": 54, "gen_tokens": 24}
+{"id": "validation_0146", "expression": "90 * 8", "difficulty": "medium", "completion": "90 * 8 = 720\nFINAL: 720", "prediction": 720, "gen_tokens": 18}
+{"id": "validation_0147", "expression": "77 + 5 * 6", "difficulty": "medium", "completion": "5 * 6 = 30\n77 + 30 = 107\nFINAL: 107", "prediction": 107, "gen_tokens": 28}
+{"id": "validation_0148", "expression": "31 + 91", "difficulty": "easy", "completion": "31 + 91 = 122\nFINAL: 122", "prediction": 122, "gen_tokens": 19}
+{"id": "validation_0149", "expression": "80 + 6 * 9", "difficulty": "medium", "completion": "6 * 9 = 54\n80 + 54 = 134\nFINAL: 134", "prediction": 134, "gen_tokens": 28}
+{"id": "validation_0150", "expression": "(88 - 42) * 8", "difficulty": "hard", "completion": "88 - 42 = 46\n40 * 8 = 320\n6 * 8 = 48\n320 + 48 = 368\nFINAL: 368", "prediction": 368, "gen_tokens": 51}
+{"id": "validation_0151", "expression": "71 + 9 * 9", "difficulty": "medium", "completion": "9 * 9 = 81\n71 + 81 = 152\nFINAL: 152", "prediction": 152, "gen_tokens": 28}
+{"id": "validation_0152", "expression": "49 + 95", "difficulty": "easy", "completion": "49 + 95 = 144\nFINAL: 144", "prediction": 144, "gen_tokens": 19}
+{"id": "validation_0153", "expression": "27 + 5 * 6", "difficulty": "medium", "completion": "5 * 6 = 30\n27 + 30 = 57\nFINAL: 57", "prediction": 57, "gen_tokens": 26}
+{"id": "validation_0154", "expression": "49 * 50 - 73", "difficulty": "hard", "completion": "40 * 50 = 2000\n9 * 50 = 450\n2000 + 450 = 2450\n2450 - 73 = 2377\nFINAL: 2377", "prediction": 2377, "gen_tokens": 63}
+{"id": "validation_0155", "expression": "35 * 66 - 69", "difficulty": "hard", "completion": "30 * 60 = 1800\n5 * 60 = 300\n1800 + 300 = 2100\n30 * 6 = 180\n5 * 6 = 30\n180 + 30 = 210\n2100 + 210 = 2310\n2310 - 69 = 2241\nFINAL: 2241", "prediction": 2241, "gen_tokens": 112}
+{"id": "validation_0156", "expression": "31 * 67 - 32", "difficulty": "hard", "completion": "30 * 60 = 1800\n1 * 60 = 60\n1800 + 60 = 1860\n30 * 7 = 210\n1 * 7 = 7\n210 + 7 = 217\n1860 + 217 = 2077\n2077 - 32 = 2045\nFINAL: 2045", "prediction": 2045, "gen_tokens": 108}
+{"id": "validation_0157", "expression": "47 * 76 - 57", "difficulty": "hard", "completion": "40 * 70 = 2800\n7 * 70 = 490\n2800 + 490 = 3290\n40 * 6 = 240\n7 * 6 = 42\n240 + 42 = 282\n3290 + 282 = 3572\n3572 - 57 = 3515\nFINAL: 3515", "prediction": 3515, "gen_tokens": 112}
+{"id": "validation_0158", "expression": "81 + 9 * 9", "difficulty": "medium", "completion": "9 * 9 = 81\n81 + 81 = 162\nFINAL: 162", "prediction": 162, "gen_tokens": 28}
+{"id": "validation_0159", "expression": "81 + 6 * 8", "difficulty": "medium", "completion": "6 * 8 = 48\n81 + 48 = 129\nFINAL: 129", "prediction": 129, "gen_tokens": 28}
+{"id": "validation_0160", "expression": "19 * 31 - 69", "difficulty": "hard", "completion": "10 * 30 = 300\n9 * 30 = 270\n300 + 270 = 570\n10 * 1 = 10\n9 * 1 = 9\n10 + 9 = 19\n570 + 19 = 589\n589 - 69 = 510\nFINAL: 510", "prediction": 510, "gen_tokens": 98}
+{"id": "validation_0161", "expression": "59 * 80 - 82", "difficulty": "hard", "completion": "50 * 80 = 4000\n9 * 80 = 720\n4000 + 720 = 4720\n4720 - 82 = 4638\nFINAL: 4638", "prediction": 4638, "gen_tokens": 63}
+{"id": "validation_0162", "expression": "(88 - 58) * 8", "difficulty": "hard", "completion": "88 - 58 = 30\n30 * 8 = 240\nFINAL: 240", "prediction": 240, "gen_tokens": 29}
+{"id": "validation_0163", "expression": "25 * 6", "difficulty": "medium", "completion": "20 * 6 = 120\n5 * 6 = 30\n120 + 30 = 150\nFINAL: 150", "prediction": 150, "gen_tokens": 40}
+{"id": "validation_0164", "expression": "54 - 10", "difficulty": "easy", "completion": "54 - 10 = 44\nFINAL: 44", "prediction": 44, "gen_tokens": 17}
+{"id": "validation_0165", "expression": "61 + 2 * 4", "difficulty": "medium", "completion": "2 * 4 = 8\n61 + 8 = 69\nFINAL: 69", "prediction": 69, "gen_tokens": 24}
+{"id": "validation_0166", "expression": "30 + 98", "difficulty": "easy", "completion": "30 + 98 = 128\nFINAL: 128", "prediction": 128, "gen_tokens": 19}
+{"id": "validation_0167", "expression": "45 * 3", "difficulty": "medium", "completion": "40 * 3 = 120\n5 * 3 = 15\n120 + 15 = 135\nFINAL: 135", "prediction": 135, "gen_tokens": 40}
+{"id": "validation_0168", "expression": "87 - 32", "difficulty": "easy", "completion": "87 - 32 = 55\nFINAL: 55", "prediction": 55, "gen_tokens": 17}
+{"id": "validation_0169", "expression": "81 - 34", "difficulty": "easy", "completion": "81 - 34 = 47\nFINAL: 47", "prediction": 47, "gen_tokens": 17}
+{"id": "validation_0170", "expression": "(62 - 13) * 7", "difficulty": "hard", "completion": "62 - 13 = 49\n40 * 7 = 280\n9 * 7 = 63\n280 + 63 = 343\nFINAL: 343", "prediction": 343, "gen_tokens": 51}
+{"id": "validation_0171", "expression": "58 + 67", "difficulty": "easy", "completion": "58 + 67 = 125\nFINAL: 125", "prediction": 125, "gen_tokens": 19}
+{"id": "validation_0172", "expression": "34 * 7", "difficulty": "medium", "completion": "30 * 7 = 210\n4 * 7 = 28\n210 + 28 = 238\nFINAL: 238", "prediction": 238, "gen_tokens": 40}
+{"id": "validation_0173", "expression": "15 + 56", "difficulty": "easy", "completion": "15 + 56 = 71\nFINAL: 71", "prediction": 71, "gen_tokens": 17}
+{"id": "validation_0174", "expression": "11 + 4 * 9", "difficulty": "medium", "completion": "4 * 9 = 36\n11 + 36 = 47\nFINAL: 47", "prediction": 47, "gen_tokens": 26}
+{"id": "validation_0175", "expression": "91 * 7", "difficulty": "medium", "completion": "90 * 7 = 630\n1 * 7 = 7\n630 + 7 = 637\nFINAL: 637", "prediction": 637, "gen_tokens": 38}
+{"id": "validation_0176", "expression": "52 + 2 * 7", "difficulty": "medium", "completion": "2 * 7 = 14\n52 + 14 = 66\nFINAL: 66", "prediction": 66, "gen_tokens": 26}
+{"id": "validation_0177", "expression": "49 + 6 * 8", "difficulty": "medium", "completion": "6 * 8 = 48\n49 + 48 = 97\nFINAL: 97", "prediction": 97, "gen_tokens": 26}
+{"id": "validation_0178", "expression": "17 + 5 * 8", "difficulty": "medium", "completion": "5 * 8 = 40\n17 + 40 = 57\nFINAL: 57", "prediction": 57, "gen_tokens": 26}
+{"id": "validation_0179", "expression": "(25 - 19) * 6", "difficulty": "hard", "completion": "25 - 19 = 6\n6 * 6 = 36\nFINAL: 36", "prediction": 36, "gen_tokens": 25}
+{"id": "validation_0180", "expression": "73 - 28", "difficulty": "easy", "completion": "73 - 28 = 45\nFINAL: 45", "prediction": 45, "gen_tokens": 17}
+{"id": "validation_0181", "expression": "65 - 41", "difficulty": "easy", "completion": "65 - 41 = 24\nFINAL: 24", "prediction": 24, "gen_tokens": 17}
+{"id": "validation_0182", "expression": "61 - 18", "difficulty": "easy", "completion": "61 - 18 = 43\nFINAL: 43", "prediction": 43, "gen_tokens": 17}
+{"id": "validation_0183", "expression": "57 + 4 * 8", "difficulty": "medium", "completion": "4 * 8 = 32\n57 + 32 = 89\nFINAL: 89", "prediction": 89, "gen_tokens": 26}
+{"id": "validation_0184", "expression": "43 + 78", "difficulty": "easy", "completion": "43 + 78 = 121\nFINAL: 121", "prediction": 121, "gen_tokens": 19}
+{"id": "validation_0185", "expression": "48 - 16", "difficulty": "easy", "completion": "48 - 16 = 32\nFINAL: 32", "prediction": 32, "gen_tokens": 17}
+{"id": "validation_0186", "expression": "(79 - 42) * 6", "difficulty": "hard", "completion": "79 - 42 = 37\n30 * 6 = 180\n7 * 6 = 42\n180 + 42 = 222\nFINAL: 222", "prediction": 222, "gen_tokens": 51}
+{"id": "validation_0187", "expression": "32 + 7 * 8", "difficulty": "medium", "completion": "7 * 8 = 56\n32 + 56 = 88\nFINAL: 88", "prediction": 88, "gen_tokens": 26}
+{"id": "validation_0188", "expression": "78 * 88 - 27", "difficulty": "hard", "completion": "70 * 80 = 5600\n8 * 80 = 640\n5600 + 640 = 6240\n70 * 8 = 560\n8 * 8 = 64\n560 + 64 = 624\n6240 + 624 = 6864\n6864 - 27 = 6837\nFINAL: 6837", "prediction": 6837, "gen_tokens": 112}
+{"id": "validation_0189", "expression": "76 - 73", "difficulty": "easy", "completion": "76 - 73 = 3\nFINAL: 3", "prediction": 3, "gen_tokens": 15}
+{"id": "validation_0190", "expression": "17 * 5", "difficulty": "medium", "completion": "10 * 5 = 50\n7 * 5 = 35\n50 + 35 = 85\nFINAL: 85", "prediction": 85, "gen_tokens": 36}
+{"id": "validation_0191", "expression": "56 * 9", "difficulty": "medium", "completion": "50 * 9 = 450\n6 * 9 = 54\n450 + 54 = 504\nFINAL: 504", "prediction": 504, "gen_tokens": 40}
+{"id": "validation_0192", "expression": "10 + 33", "difficulty": "easy", "completion": "10 + 33 = 43\nFINAL: 43", "prediction": 43, "gen_tokens": 17}
+{"id": "validation_0193", "expression": "(62 - 36) * 2", "difficulty": "hard", "completion": "62 - 36 = 26\n20 * 2 = 40\n6 * 2 = 12\n40 + 12 = 52\nFINAL: 52", "prediction": 52, "gen_tokens": 47}
+{"id": "validation_0194", "expression": "36 + 2 * 8", "difficulty": "medium", "completion": "2 * 8 = 16\n36 + 16 = 52\nFINAL: 52", "prediction": 52, "gen_tokens": 26}
+{"id": "validation_0195", "expression": "79 * 97 - 43", "difficulty": "hard", "completion": "70 * 90 = 6300\n9 * 90 = 810\n6300 + 810 = 7110\n70 * 7 = 490\n9 * 7 = 63\n490 + 63 = 553\n7110 + 553 = 7663\n7663 - 43 = 7610\nFINAL: 7610", "prediction": 7610, "gen_tokens": 112}
+{"id": "validation_0196", "expression": "(86 - 86) * 6", "difficulty": "hard", "completion": "86 - 86 = 0\n0 * 6 = 0\nFINAL: 0", "prediction": 0, "gen_tokens": 23}
+{"id": "validation_0197", "expression": "31 + 6 * 9", "difficulty": "medium", "completion": "6 * 9 = 54\n31 + 54 = 85\nFINAL: 85", "prediction": 85, "gen_tokens": 26}
+{"id": "validation_0198", "expression": "(66 - 30) * 7", "difficulty": "hard", "completion": "66 - 30 = 36\n30 * 7 = 210\n36 * 7 = 252\n252 + 210 = 462\nFINAL: 462", "prediction": 462, "gen_tokens": 54}
+{"id": "validation_0199", "expression": "37 * 3", "difficulty": "medium", "completion": "30 * 3 = 90\n7 * 3 = 21\n90 + 21 = 111\nFINAL: 111", "prediction": 111, "gen_tokens": 38}
+{"id": "validation_0200", "expression": "75 - 67", "difficulty": "easy", "completion": "75 - 67 = 8\nFINAL: 8", "prediction": 8, "gen_tokens": 15}
+{"id": "validation_0201", "expression": "(51 - 50) * 7", "difficulty": "hard", "completion": "51 - 50 = 1\n1 * 7 = 7\nFINAL: 7", "prediction": 7, "gen_tokens": 23}
+{"id": "validation_0202", "expression": "14 * 4", "difficulty": "medium", "completion": "10 * 4 = 40\n4 * 4 = 16\n40 + 16 = 56\nFINAL: 56", "prediction": 56, "gen_tokens": 36}
+{"id": "validation_0203", "expression": "79 - 32", "difficulty": "easy", "completion": "79 - 32 = 47\nFINAL: 47", "prediction": 47, "gen_tokens": 17}
+{"id": "validation_0204", "expression": "(52 - 25) * 7", "difficulty": "hard", "completion": "52 - 25 = 27\n20 * 7 = 140\n7 * 7 = 49\n140 + 49 = 189\nFINAL: 189", "prediction": 189, "gen_tokens": 51}
+{"id": "validation_0205", "expression": "81 * 3", "difficulty": "medium", "completion": "80 * 3 = 240\n1 * 3 = 3\n240 + 3 = 243\nFINAL: 243", "prediction": 243, "gen_tokens": 38}
+{"id": "validation_0206", "expression": "69 - 50", "difficulty": "easy", "completion": "69 - 50 = 19\nFINAL: 19", "prediction": 19, "gen_tokens": 17}
+{"id": "validation_0207", "expression": "(56 - 26) * 5", "difficulty": "hard", "completion": "56 - 26 = 30\n30 * 5 = 150\nFINAL: 150", "prediction": 150, "gen_tokens": 29}
+{"id": "validation_0208", "expression": "42 * 66 - 35", "difficulty": "hard", "completion": "40 * 60 = 2400\n2 * 60 = 120\n2400 + 120 = 2520\n40 * 6 = 240\n2 * 6 = 12\n240 + 12 = 252\n2520 + 252 = 2772\n2772 - 35 = 2737\nFINAL: 2737", "prediction": 2737, "gen_tokens": 112}
+{"id": "validation_0209", "expression": "18 * 25 - 60", "difficulty": "hard", "completion": "10 * 20 = 200\n8 * 20 = 160\n200 + 160 = 360\n10 * 5 = 50\n8 * 5 = 40\n50 + 40 = 90\n360 + 90 = 450\n450 - 60 = 390\nFINAL: 390", "prediction": 390, "gen_tokens": 100}
+{"id": "validation_0210", "expression": "64 - 44", "difficulty": "easy", "completion": "64 - 44 = 20\nFINAL: 20", "prediction": 20, "gen_tokens": 17}
+{"id": "validation_0211", "expression": "48 * 64 - 67", "difficulty": "hard", "completion": "40 * 60 = 2400\n8 * 60 = 480\n2400 + 480 = 2880\n40 * 4 = 160\n8 * 4 = 32\n160 + 32 = 192\n2880 + 192 = 3072\n3072 - 67 = 2905\nFINAL: 2905", "prediction": 2905, "gen_tokens": 112}
+{"id": "validation_0212", "expression": "47 * 70 - 90", "difficulty": "hard", "completion": "40 * 70 = 2800\n7 * 70 = 490\n2800 + 490 = 3290\n3290 - 90 = 3200\nFINAL: 3200", "prediction": 3200, "gen_tokens": 63}
+{"id": "validation_0213", "expression": "61 - 31", "difficulty": "easy", "completion": "61 - 31 = 30\nFINAL: 30", "prediction": 30, "gen_tokens": 17}
+{"id": "validation_0214", "expression": "59 - 54", "difficulty": "easy", "completion": "59 - 54 = 5\nFINAL: 5", "prediction": 5, "gen_tokens": 15}
+{"id": "validation_0215", "expression": "(44 - 17) * 9", "difficulty": "hard", "completion": "44 - 17 = 27\n20 * 9 = 180\n7 * 9 = 63\n180 + 63 = 243\nFINAL: 243", "prediction": 243, "gen_tokens": 51}
+{"id": "validation_0216", "expression": "(38 - 23) * 6", "difficulty": "hard", "completion": "38 - 23 = 15\n10 * 6 = 60\n5 * 6 = 30\n60 + 30 = 90\nFINAL: 90", "prediction": 90, "gen_tokens": 47}
+{"id": "validation_0217", "expression": "(21 - 11) * 5", "difficulty": "hard", "completion": "21 - 11 = 10\n10 * 5 = 50\nFINAL: 50", "prediction": 50, "gen_tokens": 27}
+{"id": "validation_0218", "expression": "55 + 5 * 6", "difficulty": "medium", "completion": "5 * 6 = 30\n55 + 30 = 85\nFINAL: 85", "prediction": 85, "gen_tokens": 26}
+{"id": "validation_0219", "expression": "82 + 4 * 7", "difficulty": "medium", "completion": "4 * 7 = 28\n82 + 28 = 110\nFINAL: 110", "prediction": 110, "gen_tokens": 28}
+{"id": "validation_0220", "expression": "29 - 15", "difficulty": "easy", "completion": "29 - 15 = 14\nFINAL: 14", "prediction": 14, "gen_tokens": 17}
+{"id": "validation_0221", "expression": "28 * 76 - 76", "difficulty": "hard", "completion": "20 * 70 = 1400\n8 * 70 = 560\n1400 + 560 = 1960\n20 * 6 = 120\n8 * 6 = 48\n120 + 48 = 168\n1960 + 168 = 2128\n2128 - 76 = 2052\nFINAL: 2052", "prediction": 2052, "gen_tokens": 112}
+{"id": "validation_0222", "expression": "21 + 5 * 6", "difficulty": "medium", "completion": "5 * 6 = 30\n21 + 30 = 51\nFINAL: 51", "prediction": 51, "gen_tokens": 26}
+{"id": "validation_0223", "expression": "92 - 45", "difficulty": "easy", "completion": "92 - 45 = 47\nFINAL: 47", "prediction": 47, "gen_tokens": 17}
+{"id": "validation_0224", "expression": "56 + 5 * 9", "difficulty": "medium", "completion": "5 * 9 = 45\n56 + 45 = 101\nFINAL: 101", "prediction": 101, "gen_tokens": 28}
+{"id": "validation_0225", "expression": "88 - 85", "difficulty": "easy", "completion": "88 - 85 = 3\nFINAL: 3", "prediction": 3, "gen_tokens": 15}
+{"id": "validation_0226", "expression": "(79 - 39) * 6", "difficulty": "hard", "completion": "79 - 39 = 40\n40 * 6 = 240\nFINAL: 240", "prediction": 240, "gen_tokens": 29}
+{"id": "validation_0227", "expression": "17 * 74 - 81", "difficulty": "hard", "completion": "10 * 70 = 700\n7 * 70 = 490\n700 + 490 = 1190\n10 * 4 = 40\n7 * 4 = 28\n40 + 28 = 68\n1190 + 68 = 1258\n1258 - 81 = 1177\nFINAL: 1177", "prediction": 1177, "gen_tokens": 106}
+{"id": "validation_0228", "expression": "(53 - 13) * 9", "difficulty": "hard", "completion": "53 - 13 = 40\n40 * 9 = 360\nFINAL: 360", "prediction": 360, "gen_tokens": 29}
+{"id": "validation_0229", "expression": "96 - 91", "difficulty": "easy", "completion": "96 - 91 = 5\nFINAL: 5", "prediction": 5, "gen_tokens": 15}
+{"id": "validation_0230", "expression": "12 + 58", "difficulty": "easy", "completion": "12 + 58 = 70\nFINAL: 70", "prediction": 70, "gen_tokens": 17}
+{"id": "validation_0231", "expression": "(84 - 50) * 4", "difficulty": "hard", "completion": "84 - 50 = 34\n30 * 4 = 120\n4 * 4 = 16\n120 + 16 = 136\nFINAL: 136", "prediction": 136, "gen_tokens": 51}
+{"id": "validation_0232", "expression": "14 + 33", "difficulty": "easy", "completion": "14 + 33 = 47\nFINAL: 47", "prediction": 47, "gen_tokens": 17}
+{"id": "validation_0233", "expression": "(81 - 45) * 9", "difficulty": "hard", "completion": "81 - 45 = 36\n30 * 9 = 270\n6 * 9 = 54\n270 + 54 = 324\nFINAL: 324", "prediction": 324, "gen_tokens": 51}
+{"id": "validation_0234", "expression": "15 * 15 - 63", "difficulty": "hard", "completion": "10 * 10 = 100\n5 * 10 = 50\n100 + 50 = 150\n15 * 1 = 15\n150 + 15 = 165\n165 - 63 = 102\nFINAL: 102", "prediction": 102, "gen_tokens": 78}
+{"id": "validation_0235", "expression": "26 * 86 - 69", "difficulty": "hard", "completion": "20 * 80 = 1600\n6 * 80 = 480\n1600 + 480 = 2080\n20 * 6 = 120\n120 + 480 = 600\n2080 + 600 = 2680\n2680 - 69 = 2611\nFINAL: 2611", "prediction": 2611, "gen_tokens": 104}
+{"id": "validation_0236", "expression": "45 - 40", "difficulty": "easy", "completion": "45 - 40 = 5\nFINAL: 5", "prediction": 5, "gen_tokens": 15}
+{"id": "validation_0237", "expression": "15 + 68", "difficulty": "easy", "completion": "15 + 68 = 83\nFINAL: 83", "prediction": 83, "gen_tokens": 17}
+{"id": "validation_0238", "expression": "29 * 52 - 43", "difficulty": "hard", "completion": "20 * 50 = 1000\n9 * 50 = 450\n1000 + 450 = 1450\n20 * 2 = 40\n9 * 2 = 18\n40 + 18 = 58\n1450 + 58 = 1508\n1508 - 43 = 1465\nFINAL: 1465", "prediction": 1465, "gen_tokens": 108}
+{"id": "validation_0239", "expression": "26 * 4", "difficulty": "medium", "completion": "20 * 4 = 80\n6 * 4 = 24\n80 + 24 = 104\nFINAL: 104", "prediction": 104, "gen_tokens": 38}
+{"id": "validation_0240", "expression": "27 + 65", "difficulty": "easy", "completion": "27 + 65 = 92\nFINAL: 92", "prediction": 92, "gen_tokens": 17}
+{"id": "validation_0241", "expression": "(81 - 62) * 2", "difficulty": "hard", "completion": "81 - 62 = 19\n10 * 2 = 20\n9 * 2 = 18\n20 + 18 = 38\nFINAL: 38", "prediction": 38, "gen_tokens": 47}
+{"id": "validation_0242", "expression": "47 * 3", "difficulty": "medium", "completion": "40 * 3 = 120\n7 * 3 = 21\n120 + 21 = 141\nFINAL: 141", "prediction": 141, "gen_tokens": 40}
+{"id": "validation_0243", "expression": "40 + 71", "difficulty": "easy", "completion": "40 + 71 = 111\nFINAL: 111", "prediction": 111, "gen_tokens": 19}
+{"id": "validation_0244", "expression": "28 * 46 - 56", "difficulty": "hard", "completion": "20 * 40 = 800\n8 * 40 = 320\n800 + 320 = 1120\n20 * 6 = 120\n8 * 6 = 48\n120 + 48 = 168\n1120 + 168 = 1288\n1288 - 56 = 1232\nFINAL: 1232", "prediction": 1232, "gen_tokens": 110}
+{"id": "validation_0245", "expression": "26 + 81", "difficulty": "easy", "completion": "26 + 81 = 107\nFINAL: 107", "prediction": 107, "gen_tokens": 19}
+{"id": "validation_0246", "expression": "65 - 49", "difficulty": "easy", "completion": "65 - 49 = 16\nFINAL: 16", "prediction": 16, "gen_tokens": 17}
+{"id": "validation_0247", "expression": "10 * 85 - 92", "difficulty": "hard", "completion": "10 * 80 = 800\n10 * 5 = 50\n800 + 50 = 850\n850 - 92 = 758\nFINAL: 758", "prediction": 758, "gen_tokens": 55}
+{"id": "validation_0248", "expression": "70 * 87 - 34", "difficulty": "hard", "completion": "70 * 80 = 5600\n70 * 7 = 490\n5600 + 490 = 6090\n6090 - 34 = 6056\nFINAL: 6056", "prediction": 6056, "gen_tokens": 63}
+{"id": "validation_0249", "expression": "(72 - 41) * 5", "difficulty": "hard", "completion": "72 - 41 = 31\n30 * 5 = 150\n1 * 5 = 5\n150 + 5 = 155\nFINAL: 155", "prediction": 155, "gen_tokens": 49}
+{"id": "validation_0250", "expression": "28 - 16", "difficulty": "easy", "completion": "28 - 16 = 12\nFINAL: 12", "prediction": 12, "gen_tokens": 17}
+{"id": "validation_0251", "expression": "60 - 40", "difficulty": "easy", "completion": "60 - 40 = 20\nFINAL: 20", "prediction": 20, "gen_tokens": 17}
+{"id": "validation_0252", "expression": "90 - 80", "difficulty": "easy", "completion": "90 - 80 = 10\nFINAL: 10", "prediction": 10, "gen_tokens": 17}
+{"id": "validation_0253", "expression": "32 + 4 * 7", "difficulty": "medium", "completion": "4 * 7 = 28\n32 + 28 = 60\nFINAL: 60", "prediction": 60, "gen_tokens": 26}
+{"id": "validation_0254", "expression": "24 - 17", "difficulty": "easy", "completion": "24 - 17 = 7\nFINAL: 7", "prediction": 7, "gen_tokens": 15}
+{"id": "validation_0255", "expression": "17 - 10", "difficulty": "easy", "completion": "17 - 10 = 7\nFINAL: 7", "prediction": 7, "gen_tokens": 15}
+{"id": "validation_0256", "expression": "36 * 8", "difficulty": "medium", "completion": "30 * 8 = 240\n6 * 8 = 48\n240 + 48 = 288\nFINAL: 288", "prediction": 288, "gen_tokens": 40}
+{"id": "validation_0257", "expression": "29 + 49", "difficulty": "easy", "completion": "29 + 49 = 78\nFINAL: 78", "prediction": 78, "gen_tokens": 17}
+{"id": "validation_0258", "expression": "49 + 96", "difficulty": "easy", "completion": "49 + 96 = 145\nFINAL: 145", "prediction": 145, "gen_tokens": 19}
+{"id": "validation_0259", "expression": "(73 - 30) * 7", "difficulty": "hard", "completion": "73 - 30 = 43\n40 * 7 = 280\n3 * 7 = 21\n280 + 21 = 301\nFINAL: 301", "prediction": 301, "gen_tokens": 51}
+{"id": "validation_0260", "expression": "56 * 6", "difficulty": "medium", "completion": "50 * 6 = 300\n6 * 6 = 36\n300 + 36 = 336\nFINAL: 336", "prediction": 336, "gen_tokens": 40}
+{"id": "validation_0261", "expression": "35 + 4 * 9", "difficulty": "medium", "completion": "4 * 9 = 36\n35 + 36 = 71\nFINAL: 71", "prediction": 71, "gen_tokens": 26}
+{"id": "validation_0262", "expression": "37 - 29", "difficulty": "easy", "completion": "37 - 29 = 8\nFINAL: 8", "prediction": 8, "gen_tokens": 15}
+{"id": "validation_0263", "expression": "40 * 93 - 15", "difficulty": "hard", "completion": "40 * 90 = 3600\n40 * 3 = 120\n3600 + 120 = 3720\n3720 - 15 = 3705\nFINAL: 3705", "prediction": 3705, "gen_tokens": 63}
+{"id": "validation_0264", "expression": "83 + 3 * 9", "difficulty": "medium", "completion": "3 * 9 = 27\n83 + 27 = 110\nFINAL: 110", "prediction": 110, "gen_tokens": 28}
+{"id": "validation_0265", "expression": "(41 - 19) * 5", "difficulty": "hard", "completion": "41 - 19 = 22\n20 * 5 = 100\n2 * 5 = 10\n100 + 10 = 110\nFINAL: 110", "prediction": 110, "gen_tokens": 51}
+{"id": "validation_0266", "expression": "27 * 7", "difficulty": "medium", "completion": "20 * 7 = 140\n7 * 7 = 49\n140 + 49 = 189\nFINAL: 189", "prediction": 189, "gen_tokens": 40}
+{"id": "validation_0267", "expression": "84 - 61", "difficulty": "easy", "completion": "84 - 61 = 23\nFINAL: 23", "prediction": 23, "gen_tokens": 17}
+{"id": "validation_0268", "expression": "27 * 71 - 58", "difficulty": "hard", "completion": "20 * 70 = 1400\n7 * 70 = 490\n1400 + 490 = 1890\n20 * 1 = 20\n7 * 1 = 7\n20 + 7 = 27\n1890 + 27 = 1917\n1917 - 58 = 1859\nFINAL: 1859", "prediction": 1859, "gen_tokens": 106}
+{"id": "validation_0269", "expression": "(68 - 15) * 5", "difficulty": "hard", "completion": "68 - 15 = 53\n50 * 5 = 250\n3 * 5 = 15\n250 + 15 = 265\nFINAL: 265", "prediction": 265, "gen_tokens": 51}
+{"id": "validation_0270", "expression": "29 + 56", "difficulty": "easy", "completion": "29 + 56 = 85\nFINAL: 85", "prediction": 85, "gen_tokens": 17}
+{"id": "validation_0271", "expression": "31 + 86", "difficulty": "easy", "completion": "31 + 86 = 117\nFINAL: 117", "prediction": 117, "gen_tokens": 19}
+{"id": "validation_0272", "expression": "(66 - 26) * 8", "difficulty": "hard", "completion": "66 - 26 = 40\n40 * 8 = 320\nFINAL: 320", "prediction": 320, "gen_tokens": 29}
+{"id": "validation_0273", "expression": "25 + 3 * 4", "difficulty": "medium", "completion": "3 * 4 = 12\n25 + 12 = 37\nFINAL: 37", "prediction": 37, "gen_tokens": 26}
+{"id": "validation_0274", "expression": "11 + 88", "difficulty": "easy", "completion": "11 + 88 = 99\nFINAL: 99", "prediction": 99, "gen_tokens": 17}
+{"id": "validation_0275", "expression": "53 + 3 * 4", "difficulty": "medium", "completion": "3 * 4 = 12\n53 + 12 = 65\nFINAL: 65", "prediction": 65, "gen_tokens": 26}
+{"id": "validation_0276", "expression": "10 * 4", "difficulty": "medium", "completion": "10 * 4 = 40\nFINAL: 40", "prediction": 40, "gen_tokens": 16}
+{"id": "validation_0277", "expression": "(67 - 57) * 8", "difficulty": "hard", "completion": "67 - 57 = 10\n10 * 8 = 80\nFINAL: 80", "prediction": 80, "gen_tokens": 27}
+{"id": "validation_0278", "expression": "61 + 3 * 4", "difficulty": "medium", "completion": "3 * 4 = 12\n61 + 12 = 73\nFINAL: 73", "prediction": 73, "gen_tokens": 26}
+{"id": "validation_0279", "expression": "59 * 72 - 55", "difficulty": "hard", "completion": "50 * 70 = 3500\n9 * 70 = 630\n3500 + 630 = 4130\n50 * 2 = 100\n9 * 2 = 18\n100 + 18 = 118\n4130 + 118 = 4248\n4248 - 55 = 4193\nFINAL: 4193", "prediction": 4193, "gen_tokens": 112}
+{"id": "validation_0280", "expression": "57 + 3 * 3", "difficulty": "medium", "completion": "3 * 3 = 9\n57 + 9 = 66\nFINAL: 66", "prediction": 66, "gen_tokens": 24}
+{"id": "validation_0281", "expression": "44 - 31", "difficulty": "easy", "completion": "44 - 31 = 13\nFINAL: 13", "prediction": 13, "gen_tokens": 17}
+{"id": "validation_0282", "expression": "90 - 19", "difficulty": "easy", "completion": "90 - 19 = 71\nFINAL: 71", "prediction": 71, "gen_tokens": 17}
+{"id": "validation_0283", "expression": "52 + 86", "difficulty": "easy", "completion": "52 + 86 = 138\nFINAL: 138", "prediction": 138, "gen_tokens": 19}
+{"id": "validation_0284", "expression": "44 + 3 * 8", "difficulty": "medium", "completion": "3 * 8 = 24\n44 + 24 = 68\nFINAL: 68", "prediction": 68, "gen_tokens": 26}
+{"id": "validation_0285", "expression": "21 + 93", "difficulty": "easy", "completion": "21 + 93 = 114\nFINAL: 114", "prediction": 114, "gen_tokens": 19}
+{"id": "validation_0286", "expression": "65 * 85 - 10", "difficulty": "hard", "completion": "60 * 80 = 4800\n5 * 80 = 400\n4800 + 400 = 5200\n60 * 5 = 300\n5 * 5 = 25\n300 + 25 = 325\n5200 + 325 = 5525\n5525 - 10 = 5515\nFINAL: 5515", "prediction": 5515, "gen_tokens": 112}
+{"id": "validation_0287", "expression": "42 * 4", "difficulty": "medium", "completion": "40 * 4 = 160\n2 * 4 = 8\n160 + 8 = 168\nFINAL: 168", "prediction": 168, "gen_tokens": 38}
+{"id": "validation_0288", "expression": "83 * 2", "difficulty": "medium", "completion": "80 * 2 = 160\n3 * 2 = 6\n160 + 6 = 166\nFINAL: 166", "prediction": 166, "gen_tokens": 38}
+{"id": "validation_0289", "expression": "16 * 6", "difficulty": "medium", "completion": "10 * 6 = 60\n6 * 6 = 36\n60 + 36 = 96\nFINAL: 96", "prediction": 96, "gen_tokens": 36}
+{"id": "validation_0290", "expression": "87 + 4 * 5", "difficulty": "medium", "completion": "4 * 5 = 20\n87 + 20 = 107\nFINAL: 107", "prediction": 107, "gen_tokens": 28}
+{"id": "validation_0291", "expression": "36 * 4", "difficulty": "medium", "completion": "30 * 4 = 120\n6 * 4 = 24\n120 + 24 = 144\nFINAL: 144", "prediction": 144, "gen_tokens": 40}
+{"id": "validation_0292", "expression": "73 - 61", "difficulty": "easy", "completion": "73 - 61 = 12\nFINAL: 12", "prediction": 12, "gen_tokens": 17}
+{"id": "validation_0293", "expression": "53 * 2", "difficulty": "medium", "completion": "50 * 2 = 100\n3 * 2 = 6\n100 + 6 = 106\nFINAL: 106", "prediction": 106, "gen_tokens": 38}
+{"id": "validation_0294", "expression": "11 + 35", "difficulty": "easy", "completion": "11 + 35 = 46\nFINAL: 46", "prediction": 46, "gen_tokens": 17}
+{"id": "validation_0295", "expression": "94 * 2", "difficulty": "medium", "completion": "90 * 2 = 180\n4 * 2 = 8\n180 + 8 = 188\nFINAL: 188", "prediction": 188, "gen_tokens": 38}
+{"id": "validation_0296", "expression": "58 - 13", "difficulty": "easy", "completion": "58 - 13 = 45\nFINAL: 45", "prediction": 45, "gen_tokens": 17}
+{"id": "validation_0297", "expression": "83 - 65", "difficulty": "easy", "completion": "83 - 65 = 18\nFINAL: 18", "prediction": 18, "gen_tokens": 17}
+{"id": "validation_0298", "expression": "72 * 6", "difficulty": "medium", "completion": "70 * 6 = 420\n2 * 6 = 12\n420 + 12 = 432\nFINAL: 432", "prediction": 432, "gen_tokens": 40}
+{"id": "validation_0299", "expression": "69 + 75", "difficulty": "easy", "completion": "69 + 75 = 144\nFINAL: 144", "prediction": 144, "gen_tokens": 19}

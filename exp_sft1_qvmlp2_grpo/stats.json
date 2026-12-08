@@ -1,0 +1,17 @@
+{
+  "trainable_parameters": 964608,
+  "seconds": 337.81812045800325,
+  "peak_allocated_gib": 2.2398529052734375,
+  "gpu": "Apple MPS",
+  "stage": "grpo",
+  "steps": 120,
+  "lr": 1e-05,
+  "beta": 0.04,
+  "temp": 1.05,
+  "num_generations": 6,
+  "max_comp_len": 128,
+  "reward": "shaped",
+  "mix": "hard_focus",
+  "seed": 42,
+  "init_adapter": "exp_sft1_qvmlp2_full/adapter"
+}

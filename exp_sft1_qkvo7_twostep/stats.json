@@ -1,0 +1,19 @@
+{
+  "trainable_parameters": 946176,
+  "seconds": 105.45137129200157,
+  "peak_allocated_gib": 7.0729217529296875,
+  "gpu": "Apple MPS",
+  "stage": "sft",
+  "preset": "qkvo7",
+  "target_modules": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj"
+  ],
+  "rank": 7,
+  "trace_mode": "two_step",
+  "epochs": 1.0,
+  "lr": 0.0003,
+  "seed": 42
+}

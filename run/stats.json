@@ -1,0 +1,8 @@
+{
+  "trainable_parameters": 540672,
+  "seconds": 137.2916804159904,
+  "peak_allocated_gib": 2.079833984375,
+  "gpu": "Apple MPS",
+  "steps": 150,
+  "seed": 42
+}

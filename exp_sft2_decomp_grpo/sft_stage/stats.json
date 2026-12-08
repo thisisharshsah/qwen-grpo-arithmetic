@@ -1,0 +1,16 @@
+{
+  "trainable_parameters": 946176,
+  "seconds": 360.2308992500184,
+  "peak_allocated_gib": 4.0686492919921875,
+  "gpu": "Apple MPS",
+  "stage": "sft",
+  "init_adapter": "exp_sft1_twostep_grpo/adapter",
+  "trace_mode": "decomp",
+  "abc_repeat": 8,
+  "n_examples": 3900,
+  "epochs": 1.0,
+  "lr": 0.0001,
+  "batch": 8,
+  "grad_accum": 2,
+  "seed": 42
+}

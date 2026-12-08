@@ -1,0 +1,17 @@
+{
+  "trainable_parameters": 946176,
+  "seconds": 293.14861079200637,
+  "peak_allocated_gib": 2.200714111328125,
+  "gpu": "Apple MPS",
+  "stage": "grpo",
+  "steps": 100,
+  "lr": 1e-05,
+  "beta": 0.04,
+  "temp": 1.1,
+  "num_generations": 6,
+  "max_comp_len": 128,
+  "reward": "shaped",
+  "mix": "hard_focus",
+  "seed": 42,
+  "init_adapter": "exp_sft2_decomp_grpo/sft_stage/adapter"
+}
