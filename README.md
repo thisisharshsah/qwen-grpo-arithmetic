@@ -1,4 +1,4 @@
-# qwen-arith-lora
+# qwen-grpo-arithmetic
 
 LoRA fine-tuning of Qwen2.5-0.5B-Instruct for arithmetic reasoning, with SFT and GRPO, under
 1M trainable parameters.
