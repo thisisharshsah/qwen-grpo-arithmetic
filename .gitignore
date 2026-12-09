@@ -1,4 +1,8 @@
-# course data and handouts, unzip project2_data.zip into the repo root
+# course data and handouts, unzip project2_data.zip into data/
+data/train.csv
+data/validation.csv
+data/test.csv
+data/sample_submission.csv
 train.csv
 validation.csv
 test.csv
@@ -12,7 +16,9 @@ project2.pdf
 *.pt
 *.pth
 **/adapter/tokenizer.json
+experiments/smoke/
 smoke/
+results/submission_v1_backup.csv
 submission_v1_backup.csv
 
 # caches and large logs

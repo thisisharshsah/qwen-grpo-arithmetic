@@ -118,9 +118,9 @@ def build_records(path, abc_repeat):
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("--data", type=Path, default=Path("train.csv"))
-    p.add_argument("--init-adapter", type=Path, default=Path("exp_sft1_twostep_grpo/adapter"))
-    p.add_argument("--output", type=Path, default=Path("exp_sft2_decomp_grpo/sft_stage"))
+    p.add_argument("--data", type=Path, default=Path("data/train.csv"))
+    p.add_argument("--init-adapter", type=Path, default=Path("experiments/exp_sft1_twostep_grpo/adapter"))
+    p.add_argument("--output", type=Path, default=Path("experiments/exp_sft2_decomp_grpo/sft_stage"))
     p.add_argument("--abc-repeat", type=int, default=8)
     p.add_argument("--epochs", type=float, default=1.0)
     p.add_argument("--batch", type=int, default=8)

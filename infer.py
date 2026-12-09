@@ -26,9 +26,9 @@ def get_device():
 
 def main():
     p = argparse.ArgumentParser(description="Deterministic greedy inference with a LoRA adapter.")
-    p.add_argument("--data", type=Path, default=Path("test.csv"))
-    p.add_argument("--adapter", type=Path, default=Path("exp_sft1_twostep_grpo/adapter"))
-    p.add_argument("--output", type=Path, default=Path("submission.csv"))
+    p.add_argument("--data", type=Path, default=Path("data/test.csv"))
+    p.add_argument("--adapter", type=Path, default=Path("experiments/exp_sft1_twostep_grpo/adapter"))
+    p.add_argument("--output", type=Path, default=Path("results/submission.csv"))
     p.add_argument("--batch", type=int, default=32)
     p.add_argument("--max-new-tokens", type=int, default=128)
     args = p.parse_args()

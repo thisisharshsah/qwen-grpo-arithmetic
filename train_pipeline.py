@@ -526,7 +526,7 @@ if __name__ == "__main__":
     sub = p.add_subparsers(dest="mode", required=True)
 
     s = sub.add_parser("sft")
-    s.add_argument("--data", type=Path, default=Path("train.csv"))
+    s.add_argument("--data", type=Path, default=Path("data/train.csv"))
     s.add_argument("--output", type=Path, required=True)
     s.add_argument("--preset", choices=sorted(LORA_PRESETS), default="qkvo7")
     s.add_argument("--trace-mode", choices=["full", "two_step"], default="full")
@@ -538,7 +538,7 @@ if __name__ == "__main__":
     s.add_argument("--seed", type=int, default=42)
 
     g = sub.add_parser("grpo")
-    g.add_argument("--data", type=Path, default=Path("train.csv"))
+    g.add_argument("--data", type=Path, default=Path("data/train.csv"))
     g.add_argument("--output", type=Path, required=True)
     g.add_argument("--init-adapter", type=Path)
     g.add_argument("--preset", choices=sorted(LORA_PRESETS), default="qkvo7")
@@ -555,9 +555,9 @@ if __name__ == "__main__":
     g.add_argument("--seed", type=int, default=42)
 
     e = sub.add_parser("predict")
-    e.add_argument("--data", type=Path, default=Path("validation.csv"))
+    e.add_argument("--data", type=Path, default=Path("data/validation.csv"))
     e.add_argument("--adapter", type=Path)
-    e.add_argument("--output", type=Path, default=Path("predictions.csv"))
+    e.add_argument("--output", type=Path, default=Path("results/predictions.csv"))
     e.add_argument("--batch", type=int, default=16)
     e.add_argument("--max-new-tokens", type=int, default=128)
     e.add_argument("--limit", type=int, default=0)

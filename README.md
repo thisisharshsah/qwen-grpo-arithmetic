@@ -31,7 +31,7 @@ final model gets 5 rows wrong, all hard `a * b - c` problems with 2 digit number
 slip in the last subtraction. `exp_sft2_decomp_grpo` tried to fix them with traces that split
 the multiplication by place value and the subtraction into steps. It fixed 2 of the 5 but broke
 6 others (including easy subtraction), so it stays a negative result. Training time and peak
-memory per run are in `exp_*/stats.json`, per step logs in `exp_*/history.json`.
+memory per run are in `experiments/exp_*/stats.json`, per step logs in `experiments/exp_*/history.json`.
 
 `plots/` holds the accuracy comparison, the GRPO reward curves and `summary.md` with sample
 successes and failures.
@@ -46,13 +46,13 @@ pip install -r requirements.txt
 python reward.py
 ```
 
-The course data is not in the repo. Unzip `project2_data.zip` into the repo root:
+The course data is not in the repo. Unzip `project2_data.zip` into `data/`:
 
 ```
-train.csv              1,800 labeled rows, the only training data
-validation.csv         300 labeled rows with a difficulty column, for selection only
-test.csv               600 unlabeled rows
-sample_submission.csv  format only, -999999 marks an invalid answer
+data/train.csv              1,800 labeled rows, the only training data
+data/validation.csv         300 labeled rows with a difficulty column, for selection only
+data/test.csv               600 unlabeled rows
+data/sample_submission.csv  format only, -999999 marks an invalid answer
 ```
 
 The base model `Qwen/Qwen2.5-0.5B-Instruct` downloads from Hugging Face on first use.
@@ -85,23 +85,23 @@ variance within a group. Zero-shot chain of thought scored 0/20.
 Final model:
 
 ```bash
-python train_pipeline.py sft --preset qkvo7 --trace-mode two_step --epochs 1 --output exp_sft1_qkvo7_twostep
-python train_pipeline.py grpo --init-adapter exp_sft1_qkvo7_twostep/adapter --preset qkvo7 \
+python train_pipeline.py sft --preset qkvo7 --trace-mode two_step --epochs 1 --output experiments/exp_sft1_qkvo7_twostep
+python train_pipeline.py grpo --init-adapter experiments/exp_sft1_qkvo7_twostep/adapter --preset qkvo7 \
   --steps 100 --lr 1e-5 --beta 0.04 --temp 1.1 --num-generations 6 --max-comp-len 96 \
-  --reward shaped --mix hard_focus --output exp_sft1_twostep_grpo
+  --reward shaped --mix hard_focus --output experiments/exp_sft1_twostep_grpo
 ```
 
 Decomposed trace experiment (starts from the final adapter):
 
 ```bash
-python train_sft2_decomp.py --init-adapter exp_sft1_twostep_grpo/adapter --output exp_sft2_decomp_grpo/sft_stage
-python train_pipeline.py grpo --init-adapter exp_sft2_decomp_grpo/sft_stage/adapter --preset qkvo7 \
+python train_sft2_decomp.py --init-adapter experiments/exp_sft1_twostep_grpo/adapter --output experiments/exp_sft2_decomp_grpo/sft_stage
+python train_pipeline.py grpo --init-adapter experiments/exp_sft2_decomp_grpo/sft_stage/adapter --preset qkvo7 \
   --steps 100 --lr 1e-5 --beta 0.04 --temp 1.1 --num-generations 6 --max-comp-len 128 \
-  --reward shaped --mix hard_focus --output exp_sft2_decomp_grpo
+  --reward shaped --mix hard_focus --output experiments/exp_sft2_decomp_grpo
 ```
 
 The other runs follow from the settings in their `stats.json`. The starter baseline is
-`python baseline.py train --steps 150 --output run`.
+`python baseline.py train --steps 150 --output experiments/run`.
 
 ## Inference
 
@@ -109,8 +109,8 @@ The other runs follow from the settings in their `stats.json`. The starter basel
 (at most 1,000,000) and decodes greedily.
 
 ```bash
-python infer.py                                   # test.csv with the final adapter -> submission.csv
-python infer.py --data validation.csv --adapter exp_sft1_twostep_grpo/adapter --output exp_sft1_twostep_grpo_val.csv
+python infer.py                                   # data/test.csv with the final adapter -> results/submission.csv
+python infer.py --data data/validation.csv --adapter experiments/exp_sft1_twostep_grpo/adapter --output results/exp_sft1_twostep_grpo_val.csv
 ```
 
 It writes the csv (`id,answer`) and a `.jsonl` file next to it with each completion, and prints
@@ -139,17 +139,22 @@ baseline.py                     starter GRPO baseline, updated to run on MPS
 baseline_fall26.ipynb           starter Colab notebook
 train_pipeline.py               sft, grpo and predict, LoRA presets, shaped reward
 train_sft2_decomp.py            SFT stage of the decomposed trace experiment
+train_grpo3_hardfocus.py        GRPO-only hard-focus scoring and training script
 infer.py                        greedy inference, writes the Kaggle csv
 generate_plots_and_summary.py   plots/ from the validation outputs
-exp_<name>/                     stats.json, history.json, adapter config (weights stay local)
-exp_<name>_val.*                validation predictions, completions and metrics per run
-run/                            starter GRPO run
-base_validation.*               base model on validation
-grpo_validation.*               starter GRPO on validation
-final_validation.*              final model on validation
-submission.*                    the csv sent to Kaggle, its completions and metrics
+data/                           course CSVs (train.csv, validation.csv, test.csv; gitignored)
+experiments/
+  exp_<name>/                   stats.json, history.json, adapter config (weights stay local)
+  run/                          starter GRPO run
+results/
+  exp_<name>_val.*              validation predictions, completions and metrics per run
+  base_validation.*             base model on validation
+  grpo_validation.*             starter GRPO on validation
+  final_validation.*            final model on validation
+  submission.*                  the csv sent to Kaggle, its completions and metrics
 plots/                          accuracy_comparison.png, reward_curves.png, summary.md
-run_train.log                   log of the starter GRPO run
+logs/
+  run_train.log                 log of the starter GRPO run
 ```
 
 ## References

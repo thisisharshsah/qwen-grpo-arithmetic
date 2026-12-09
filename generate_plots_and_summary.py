@@ -28,9 +28,9 @@ def eval_split(val_rows, pred_csv):
 
 def plot_rewards(out_dir):
     runs = [
-        ("Supplied GRPO Baseline (qv8, 540k)", "run/history.json", "#6b7280"),
-        ("SFT-1ep (full) + GRPO (qkvo7, 946k)", "exp_sft1_grpo/history.json", "#2563eb"),
-        ("SFT-1ep (two_step) + GRPO (qkvo7, 946k)", "exp_sft1_twostep_grpo/history.json", "#16a34a"),
+        ("Supplied GRPO Baseline (qv8, 540k)", "experiments/run/history.json", "#6b7280"),
+        ("SFT-1ep (full) + GRPO (qkvo7, 946k)", "experiments/exp_sft1_grpo/history.json", "#2563eb"),
+        ("SFT-1ep (two_step) + GRPO (qkvo7, 946k)", "experiments/exp_sft1_twostep_grpo/history.json", "#16a34a"),
     ]
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12, 4.5))
     for label, path, color in runs:
@@ -66,13 +66,13 @@ def plot_rewards(out_dir):
 
 def plot_accuracy(val_rows, out_dir):
     models = [
-        ("Frozen Base\n(0 params)", "base_validation.csv"),
-        ("GRPO Baseline\n(qv8, 541k)", "grpo_validation.csv"),
-        ("SFT-1ep full\n(qkvo7, 946k)", "exp_sft1_qkvo7_full_val.csv"),
-        ("SFT-1ep+GRPO\n(full, 946k)", "exp_sft1_grpo_val.csv"),
-        ("SFT-1ep qvmlp2\n(full, 965k)", "exp_sft1_qvmlp2_full_val.csv"),
-        ("SFT-1ep two_step\n(qkvo7, 946k)", "exp_sft1_qkvo7_twostep_val.csv"),
-        ("Final SFT+GRPO\n(two_step, 946k)", "exp_sft1_twostep_grpo_val.csv"),
+        ("Frozen Base\n(0 params)", "results/base_validation.csv"),
+        ("GRPO Baseline\n(qv8, 541k)", "results/grpo_validation.csv"),
+        ("SFT-1ep full\n(qkvo7, 946k)", "results/exp_sft1_qkvo7_full_val.csv"),
+        ("SFT-1ep+GRPO\n(full, 946k)", "results/exp_sft1_grpo_val.csv"),
+        ("SFT-1ep qvmlp2\n(full, 965k)", "results/exp_sft1_qvmlp2_full_val.csv"),
+        ("SFT-1ep two_step\n(qkvo7, 946k)", "results/exp_sft1_qkvo7_twostep_val.csv"),
+        ("Final SFT+GRPO\n(two_step, 946k)", "results/exp_sft1_twostep_grpo_val.csv"),
     ]
     metrics = [(name, eval_split(val_rows, path)) for name, path in models if Path(path).exists()]
     levels = ["all", "easy", "medium", "hard"]
@@ -102,9 +102,9 @@ def plot_accuracy(val_rows, out_dir):
 
 
 def write_summary(val_rows, metrics, out_dir):
-    base_tr = {r["id"]: r for r in load_jsonl("base_validation.jsonl")}
-    grpo_tr = {r["id"]: r for r in load_jsonl("grpo_validation.jsonl")}
-    fin_tr = {r["id"]: r for r in load_jsonl("exp_sft1_twostep_grpo_val.jsonl")}
+    base_tr = {r["id"]: r for r in load_jsonl("results/base_validation.jsonl")}
+    grpo_tr = {r["id"]: r for r in load_jsonl("results/grpo_validation.jsonl")}
+    fin_tr = {r["id"]: r for r in load_jsonl("results/exp_sft1_twostep_grpo_val.jsonl")}
 
     lines = ["# Project 2 Experiment Summary\n", "| Model | Overall | Easy | Medium | Hard | Invalid |", "|---|---:|---:|---:|---:|---:|"]
     for name, m in metrics:
@@ -138,7 +138,7 @@ def write_summary(val_rows, metrics, out_dir):
 def main():
     out_dir = Path("plots")
     out_dir.mkdir(parents=True, exist_ok=True)
-    val_rows = load_csv("validation.csv")
+    val_rows = load_csv("data/validation.csv")
     plot_rewards(out_dir)
     metrics = plot_accuracy(val_rows, out_dir)
     write_summary(val_rows, metrics, out_dir)
