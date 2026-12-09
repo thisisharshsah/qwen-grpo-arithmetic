@@ -1,0 +1,31 @@
+{
+  "easy": {
+    "n": 600,
+    "greedy_wrong": 1,
+    "always_right": 598,
+    "sometimes_right": 2,
+    "never_right": 0
+  },
+  "medium": {
+    "n": 600,
+    "greedy_wrong": 2,
+    "always_right": 588,
+    "sometimes_right": 12,
+    "never_right": 0
+  },
+  "hard": {
+    "n": 600,
+    "greedy_wrong": 13,
+    "always_right": 498,
+    "sometimes_right": 99,
+    "never_right": 3
+  },
+  "settings": {
+    "adapter": "exp_sft1_twostep_grpo/adapter",
+    "k": 8,
+    "temp": 1.0,
+    "max_new_tokens": 96,
+    "seed": 42,
+    "seconds": 502.88268374998006
+  }
+}
