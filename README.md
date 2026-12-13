@@ -16,6 +16,7 @@ By Harsh Kumar Sah (hs6259).
 |---|---|---|---|---|---|---|---|---|
 | `exp_sft1_twostep_grpo` (final) | two_step SFT 1 ep + GRPO 100 steps | qkvo7 | 946,176 | **98.33%** | 100% | 100% | 95% | 0.96666 |
 | `exp_sft1_qkvo7_twostep` | two_step SFT 1 ep | qkvo7 | 946,176 | 98.00% | 100% | 100% | 94% | |
+| `exp_grpo3_hardfocus` | GRPO 150 steps from final adapter, hard_focus | qkvo7 | 946,176 | 98.00% | 100% | 100% | 94% | |
 | `exp_sft_qkvo7_full` | full SFT 3 ep | qkvo7 | 946,176 | 97.67% | 99% | 100% | 94% | |
 | `exp_sft1_grpo` | full SFT 1 ep + GRPO 100 steps | qkvo7 | 946,176 | 97.67% | 100% | 99% | 94% | |
 | `exp_sft2_decomp_grpo` | decomposed SFT + GRPO 100 steps | qkvo7 | 946,176 | 97.00% | 97% | 99% | 95% | |
@@ -26,11 +27,16 @@ By Harsh Kumar Sah (hs6259).
 | `run` (starter GRPO) | GRPO 150 steps | qv8 | 540,672 | 48.00% | 97% | 44% | 3% | |
 | base model | none | | 0 | 46.67% | 95% | 42% | 3% | |
 
-Validation has 100 rows per difficulty. Every run used seed 42 on an Apple M5 Pro (MPS). The
+Validation has 100 rows per difficulty. Every run used seed 42 on an Apple M5 Pro (MPS),
+except `exp_grpo3_hardfocus`, which ran on an NVIDIA A100 40GB on the NYU HPC cluster. The
 final model gets 5 rows wrong, all hard `a * b - c` problems with 2 digit numbers, mostly a
 slip in the last subtraction. `exp_sft2_decomp_grpo` tried to fix them with traces that split
 the multiplication by place value and the subtraction into steps. It fixed 2 of the 5 but broke
-6 others (including easy subtraction), so it stays a negative result. Training time and peak
+6 others (including easy subtraction), so it stays a negative result.
+`exp_grpo3_hardfocus` ran 150 more GRPO steps from the final adapter and dropped to 98.00% (94%
+on hard). Before that run, a scoring pass (8 samples per prompt at temperature 1.0) found only
+109 of the 1,800 training prompts where the final model was sometimes right, 94 of them hard, so
+GRPO had almost no reward variance left to learn from. Training time and peak
 memory per run are in `experiments/exp_*/stats.json`, per step logs in `experiments/exp_*/history.json`.
 
 `plots/` holds the accuracy comparison, the GRPO reward curves and `summary.md` with sample
