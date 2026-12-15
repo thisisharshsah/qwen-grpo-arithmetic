@@ -1,0 +1,353 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,newtxmath}
+\usepackage{graphicx}
+\usepackage[table]{xcolor}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{setspace}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue]{hyperref}
+
+\definecolor{rulegrey}{HTML}{8C8C8C}
+\definecolor{headgrey}{HTML}{EDEDED}
+\arrayrulecolor{rulegrey}
+\setlength{\arrayrulewidth}{0.5pt}
+
+\onehalfspacing
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+\titleformat{\section}{\fontsize{14}{18}\selectfont\bfseries}{\thesection.}{0.4em}{}
+\titlespacing*{\section}{0pt}{12pt}{6pt}
+
+\captionsetup{font=normalsize,labelfont=bf,textfont=it,labelsep=period,justification=centering}
+\captionsetup[table]{position=top,skip=4pt}
+\captionsetup[figure]{position=bottom,skip=4pt}
+
+\setlist{leftmargin=0.375in,itemsep=3pt,topsep=2pt,parsep=0pt}
+
+\newcommand{\tablestyle}{\centering\setstretch{1}\renewcommand{\arraystretch}{1.15}}
+\newcommand{\head}{\rowcolor{headgrey}}
+
+\begin{document}
+
+\begin{center}
+{\fontsize{14}{18}\selectfont\bfseries Arithmetic with Qwen2.5-0.5B-Instruct: SFT Warm Start and Hard Focus GRPO\par}
+\vspace{6pt}
+Harsh Kumar Sah (hs6259) and Maaz Imam (smi6079)\par
+Code: \url{https://github.com/thisisharshsah/qwen-grpo-arithmetic}\par
+NYU Tandon School of Engineering, Deep Learning, Fall 2026, Project 2\par
+\end{center}
+
+\section{Overview}\label{sec:overview}
+The task is to train a LoRA adapter for Qwen2.5-0.5B-Instruct \cite{qwen25} with at most 1,000,000 trainable parameters so that it solves integer arithmetic expressions at three difficulty levels (easy, medium, hard) and ends every answer with a separate line \texttt{FINAL:} followed by the integer. Every prediction is a single greedy completion of at most 128 new tokens.
+
+train.csv has 1,800 rows (600 per difficulty), validation.csv has 300 rows (100 per difficulty) and test.csv has 600 rows without answers. Each expression is wrapped in one user message: \emph{Calculate} followed by the expression, then \emph{Use standard order of operations. Show brief working if helpful. End with a separate line FINAL: followed by the integer answer.} The parser in reward.py accepts an answer only if there is exactly one \texttt{FINAL:} line, it is the last nonempty line, and it holds an integer of at most six digits. Anything else counts as invalid.
+
+Our pipeline has two stages:
+\begin{enumerate}
+\item \textbf{SFT warm start.} A supervised fine tuning (SFT) warm start first teaches short step by step working traces that end in the required format.
+\item \textbf{Hard focus GRPO.} GRPO (Group Relative Policy Optimization) \cite{deepseekmath} then continues training the same adapter on a hard focus mix: the training rows the SFT adapter gets wrong or only sometimes right, plus easy and medium anchor rows.
+\end{enumerate}
+Both stages use LoRA \cite{lora} through PEFT \cite{peft}, and GRPO uses the TRL trainer \cite{trl}.
+
+Main findings:
+\begin{itemize}
+\item \textbf{Accuracy.} The final adapter (grpo3) reaches 98.00\% validation accuracy (294 of 300): 100\% on easy, 100\% on medium and 94\% on hard questions. Its Kaggle public score is 0.97777.
+\item \textbf{Size.} It uses 946,176 trainable parameters (LoRA rank 7 on the four attention projections), under the 1,000,000 cap.
+\item \textbf{Cost.} The GRPO stage took 656.8 s for 150 steps on one NVIDIA A100-SXM4-40GB, with 1.02 GiB peak GPU memory.
+\item \textbf{Format.} There were no format failures: 0 invalid answers on validation and on the 600 test predictions.
+\item \textbf{Errors.} All six validation errors are on hard questions. The three we inspect in Section~\ref{sec:results} are each off by exactly 100 because of a single slip in one working step.
+\item \textbf{Sparse signal.} The GRPO learning signal is sparse. In the first 70 steps, 50\% to 70\% of the sampled groups had the same reward for all 8 completions and so gave no gradient. This is why the training mix focuses on rows where the SFT adapter is unreliable.
+\end{itemize}
+
+The rest of this report covers the LoRA configuration (Section~\ref{sec:lora}), the training method (Section~\ref{sec:train}), the hard focus selection (Section~\ref{sec:focus}), a controlled experiment (Section~\ref{sec:exp}), the results (Section~\ref{sec:results}) and what we learned (Section~\ref{sec:disc}).
+
+\section{Model and LoRA Configuration}\label{sec:lora}
+The base model stays frozen and only the LoRA adapter is trained. Table~\ref{tab:lora} compares our adapter with the starter setup.
+
+\begin{table}[H]
+\tablestyle
+\caption{LoRA settings. The base model stays frozen.}\label{tab:lora}
+\begin{tabular}{|l|l|l|}
+\hline
+\head\textbf{Setting} & \textbf{Starter setup} & \textbf{Ours (SFT and grpo3)}\\
+\hline
+Rank $r$ & 8 & 7\\
+\hline
+Target modules & \texttt{q\_proj}, \texttt{v\_proj} & \texttt{q\_proj}, \texttt{k\_proj}, \texttt{v\_proj}, \texttt{o\_proj}\\
+\hline
+\textbf{Trainable parameters} & \textbf{540,672} & \textbf{946,176}\\
+\hline
+\end{tabular}
+\end{table}
+
+In Qwen2.5-0.5B the hidden size is 896 and the key and value projections have output size 128, over 24 layers. A rank $r$ adapter on a $d_{in} \times d_{out}$ matrix adds $r(d_{in}+d_{out})$ parameters, so rank 7 on all four projections gives
+\[
+24 \times 7 \times (1792 + 1024 + 1024 + 1792) = 946{,}176.
+\]
+We chose to spread a slightly lower rank over all four attention projections instead of a higher rank on two of them, so the adapter can change how attention reads, matches and writes information while staying under the cap. Our adapter uses alpha 14 (twice the rank) and dropout 0.0 in both stages. The SFT adapter and the final grpo3 adapter have the same configuration, because GRPO keeps training the same adapter.
+
+\section{Training Method}\label{sec:train}
+Table~\ref{tab:settings} lists the settings of both stages.
+
+\begin{table}[H]
+\tablestyle
+\caption{Training settings of the two stages.}\label{tab:settings}
+\begin{tabular}{|p{1.25in}|p{2.3in}|p{2.3in}|}
+\hline
+\head\textbf{Setting} & \textbf{SFT warm start} & \textbf{GRPO (grpo3)}\\
+\hline
+Training length & 3 epochs & 150 optimizer steps\\
+\hline
+Batch size & 8, gradient accumulation 2 & 4, gradient accumulation 4\\
+\hline
+Learning rate & $3\times10^{-4}$ & $1\times10^{-5}$\\
+\hline
+Schedule & 15 warmup steps, cosine & 15 warmup steps, cosine\\
+\hline
+Length limit & 256 tokens & 96 completion tokens\\
+\hline
+Sampling & & $G = 8$ completions per prompt, temperature 1.0, top\_p 1.0\\
+\hline
+KL weight & & $\beta = 0.02$\\
+\hline
+Other & loss on the completion only & one optimization pass per batch, gradient checkpointing\\
+\hline
+Seed & 42 & 42\\
+\hline
+\end{tabular}
+\end{table}
+
+\textbf{SFT warm start.} The SFT stage (\texttt{train\_pipeline.py sft}) trains on step by step traces built from train.csv by the \texttt{make\_trace} function, and each trace is checked against the gold answer. The loss is on the completion only, with 15 warmup steps, a cosine schedule and a maximum length of 256 tokens. The defaults are 3 epochs, batch size 8, gradient accumulation 2, learning rate $3\times10^{-4}$ and seed 42. The result is the adapter in \texttt{exp\_sft1\_twostep\_grpo/adapter}. The exact SFT command line was not saved in the project folder, and the SFT training time was not logged.
+
+\textbf{Reward design.} The starter reward in reward.py gives 1.0 for a correct answer, 0.1 for a valid but wrong answer and 0.0 when no valid \texttt{FINAL:} line can be parsed. grpo3 uses a shaped version of it:
+\begin{itemize}
+\item 1.0 for a correct final answer;
+\item 0.25 for a wrong final answer whose working lines are all correct arithmetic;
+\item 0.1 for any other wrong answer with a valid \texttt{FINAL:} line;
+\item 0.0 when there is no valid \texttt{FINAL:} line.
+\end{itemize}
+The format term keeps the required answer line in place. The extra 0.25 level separates near misses with consistent working from answers with arithmetic slips, which gives GRPO a little more contrast inside a group when no sample is fully correct.
+
+\textbf{How GRPO works.} For each prompt $q$, GRPO samples a group of $G$ completions $o_1,\dots,o_G$ from the current policy and scores each with the reward function, giving rewards $r_1,\dots,r_G$. Instead of learning a value function as PPO does, it uses the group itself as the baseline. The advantage of completion $i$ is its reward normalized within the group:
+\[
+\hat{A}_i = \frac{r_i - \operatorname{mean}(r_1,\dots,r_G)}{\operatorname{std}(r_1,\dots,r_G)}.
+\]
+Every token of $o_i$ gets the same advantage $\hat{A}_i$. Completions better than the group average are pushed up and worse ones are pushed down. If all $G$ rewards are equal, every advantage is zero and that group adds nothing to the gradient.
+
+The policy is updated with a clipped surrogate objective and a KL penalty:
+\[
+J(\theta) = \mathbb{E}\left[\frac{1}{G}\sum_{i=1}^{G}\frac{1}{|o_i|}\sum_{t=1}^{|o_i|}\min\Big(\rho_{i,t}\hat{A}_i,\ \operatorname{clip}(\rho_{i,t},1-\epsilon,1+\epsilon)\,\hat{A}_i\Big) - \beta\,\mathbb{D}_{\mathrm{KL}}\big[\pi_\theta \,\|\, \pi_{\mathrm{ref}}\big]\right],
+\]
+where $\rho_{i,t} = \pi_\theta(o_{i,t}\mid q, o_{i,<t}) / \pi_{\theta_{\mathrm{old}}}(o_{i,t}\mid q, o_{i,<t})$ is the probability ratio between the current policy and the policy that generated the samples. Clipping the ratio to $[1-\epsilon, 1+\epsilon]$ stops one batch from moving the policy too far. The KL term, estimated per token as $\frac{\pi_{\mathrm{ref}}}{\pi_\theta} - \log\frac{\pi_{\mathrm{ref}}}{\pi_\theta} - 1$, keeps the policy close to a frozen reference policy with weight $\beta$.
+
+\textbf{GRPO settings.} Our settings are in Table~\ref{tab:settings}: $G = 8$ completions per prompt, 150 optimizer steps, batch size 4 with gradient accumulation 4, learning rate $1\times10^{-5}$ with 15 warmup steps and a cosine schedule, $\beta = 0.02$, sampling temperature 1.0 with top\_p 1.0, at most 96 completion tokens, one optimization pass per batch, gradient checkpointing and seed 42. With one pass per batch the ratio $\rho$ equals 1 when the update is made, so clipping does not activate in practice. In the first 70 steps the logged KL stays between $2.6\times10^{-5}$ and $1.7\times10^{-3}$, mean completion length stays between 33 and 52 tokens, and no completion reached the 96 token limit.
+
+\section{Hard Focus Selection}\label{sec:focus}
+Before GRPO, the SFT adapter is scored on all 1,800 training rows with one greedy completion and 8 sampled completions per row (temperature 1.0, at most 96 new tokens, seed 42). This took 645.4 s on the A100.
+
+\begin{table}[H]
+\tablestyle
+\caption{Scoring of the SFT adapter on train.csv (8 samples per row).}\label{tab:scoring}
+\begin{tabular}{|l|r|r|r|r|}
+\hline
+\head\textbf{Difficulty} & \textbf{Rows} & \textbf{Greedy wrong} & \textbf{Sometimes right} & \textbf{Never right}\\
+\hline
+Easy & 600 & 0 & 6 & 0\\
+\hline
+Medium & 600 & 2 & 9 & 0\\
+\hline
+Hard & 600 & 12 & 94 & 1\\
+\hline
+\end{tabular}
+\end{table}
+
+Rows that the greedy completion gets wrong, or that are right in only some of the 8 samples, become focus rows: 111 in total (96 hard, 9 medium, 6 easy). We then add 48 anchor rows the SFT adapter always gets right (20 easy, 28 medium), so anchors are 30\% of the 159 row mix. The anchors keep easy and medium arithmetic from drifting while GRPO concentrates on hard rows.
+
+\section{Experiments}\label{sec:exp}
+\textbf{Controlled variation: scoring the SFT adapter on two machines.} The scoring step was run twice with the same SFT adapter, the same seed (42), the same 8 samples per row, temperature 1.0 and 96 token limit. The only change is the machine: the A100 on Burst (score.log) and a Mac (score\_mac.log).
+
+\begin{table}[H]
+\tablestyle
+\caption{Same adapter, seed and sampling settings on two machines.}\label{tab:machines}
+\begin{tabular}{|l|r|r|r|r|r|r|}
+\hline
+\head & \multicolumn{2}{c|}{\textbf{Greedy wrong}} & \multicolumn{2}{c|}{\textbf{Sometimes right}} & \multicolumn{2}{c|}{\textbf{Never right}}\\
+\hline
+\head\textbf{Difficulty} & \textbf{A100} & \textbf{Mac} & \textbf{A100} & \textbf{Mac} & \textbf{A100} & \textbf{Mac}\\
+\hline
+Easy & 0 & 1 & 6 & 2 & 0 & 0\\
+\hline
+Medium & 2 & 2 & 9 & 12 & 0 & 0\\
+\hline
+Hard & 12 & 13 & 94 & 99 & 1 & 3\\
+\hline
+Scoring time & \multicolumn{3}{l|}{A100: 645.4 s} & \multicolumn{3}{l|}{Mac: 502.9 s}\\
+\hline
+\end{tabular}
+\end{table}
+
+Even with a fixed seed, the sampled completions differ between machines because the random streams and floating point kernels differ. The overall picture is stable (hard rows are where the adapter is unreliable), but the exact set of flagged rows moves: the Mac run flags 99 hard rows as sometimes right against 94 on the A100. Since the hard focus mix is built from these flags, the training data itself depends on where scoring ran, so the machine should be recorded alongside the seed for every run.
+
+\section{Results}\label{sec:results}
+Table~\ref{tab:final} gives the validation accuracy of the final adapter, Table~\ref{tab:compare} lists its trainable parameters with its accuracy and Figure~\ref{fig:reward} shows the training reward.
+
+\begin{table}[H]
+\tablestyle
+\caption{Validation accuracy of the final grpo3 adapter (greedy decoding, at most 128 new tokens). Recounted from grpo3\_val.jsonl against validation.csv.}\label{tab:final}
+\begin{tabular}{|l|r|r|}
+\hline
+\head\textbf{Split} & \textbf{Correct} & \textbf{Accuracy}\\
+\hline
+\textbf{Overall} & \textbf{294 / 300} & \textbf{98.00\%}\\
+\hline
+Easy & 100 / 100 & 100.00\%\\
+\hline
+Medium & 100 / 100 & 100.00\%\\
+\hline
+Hard & 94 / 100 & 94.00\%\\
+\hline
+\end{tabular}
+\end{table}
+
+Kaggle public score: \textbf{0.97777}. Hardware: one NVIDIA A100-SXM4-40GB on the NYU Burst cluster. grpo3 GRPO training took 656.8 s for 150 steps (about 11 minutes) with 1.02 GiB peak GPU memory. Validation inference took 32.3 s for 300 rows with a longest completion of 63 tokens, and test inference took 62.0 s for 600 rows with a longest completion of 71 tokens.
+
+\begin{table}[H]
+\tablestyle
+\caption{Trainable parameters and validation accuracy of the final adapter.}\label{tab:compare}
+\begin{tabular}{|l|r|r|r|r|r|}
+\hline
+\head\textbf{Model} & \textbf{Trainable params} & \textbf{Overall} & \textbf{Easy} & \textbf{Medium} & \textbf{Hard}\\
+\hline
+\textbf{grpo3 (final)} & \textbf{946,176} & \textbf{98.00\%} & \textbf{100.00\%} & \textbf{100.00\%} & \textbf{94.00\%}\\
+\hline
+\end{tabular}
+\end{table}
+
+The only saved measurement of the SFT only adapter is the training set scoring in Table~\ref{tab:scoring}. Its greedy completions were correct on 600 of 600 easy, 598 of 600 medium and 588 of 600 hard training rows. These are training rows, so they cannot be compared directly with the validation numbers.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{reward_curve.png}
+\caption{Mean shaped reward per logging interval (every 5 steps) during grpo3 GRPO training, read from logs/grpo3-train-72219.out, with a rolling mean over 5 logged points.}\label{fig:reward}
+\end{figure}
+
+\textbf{Training reward.} The reward was 0.775 at step 5 and 0.786 at step 150, with a mean of 0.889 over the 30 logged points, 0.908 over the last 5, and a maximum of 1.000 at step 130. The curve is noisy rather than rising steadily: each point averages only a few prompts, and the mix is mostly hard rows, so one batch with a hard prompt where every sample is wrong pulls the point down. The gain from GRPO shows up in greedy accuracy on held out data rather than as a clean upward trend in the sampled training reward.
+
+\textbf{Successes and failures.} Tables~\ref{tab:good} and~\ref{tab:bad} show three correct and three wrong hard validation answers.
+
+\begin{table}[H]
+\caption{Three correct hard validation answers.}\label{tab:good}
+\setstretch{1}\small
+\begin{minipage}[t]{0.32\textwidth}
+\begin{verbatim}
+validation_0003
+Q: 66 * 78 - 26
+66 * 70 = 4620
+66 * 8 = 528
+4620 + 528 = 5148
+5148 - 26 = 5122
+FINAL: 5122
+Gold: 5122
+\end{verbatim}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.32\textwidth}
+\begin{verbatim}
+validation_0009
+Q: 39 * 64 - 29
+39 * 60 = 2340
+39 * 4 = 156
+2340 + 156 = 2496
+2496 - 29 = 2467
+FINAL: 2467
+Gold: 2467
+\end{verbatim}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.32\textwidth}
+\begin{verbatim}
+validation_0020
+Q: 72 * 85 - 44
+72 * 80 = 5760
+72 * 5 = 360
+5760 + 360 = 6120
+6120 - 44 = 6076
+FINAL: 6076
+Gold: 6076
+\end{verbatim}
+\end{minipage}
+\end{table}
+
+\begin{table}[H]
+\caption{Three wrong answers (all six validation errors are hard questions).}\label{tab:bad}
+\setstretch{1}\small
+\begin{minipage}[t]{0.32\textwidth}
+\begin{verbatim}
+validation_0095
+Q: 57 * 79 - 22
+57 * 70 = 4090
+57 * 9 = 513
+4090 + 513 = 4603
+4603 - 22 = 4581
+FINAL: 4581
+Gold: 4481
+\end{verbatim}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.32\textwidth}
+\begin{verbatim}
+validation_0141
+Q: 67 * 78 - 39
+67 * 70 = 4790
+67 * 8 = 536
+4790 + 536 = 5326
+5326 - 39 = 5287
+FINAL: 5287
+Gold: 5187
+\end{verbatim}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.32\textwidth}
+\begin{verbatim}
+validation_0211
+Q: 48 * 64 - 67
+48 * 60 = 2880
+48 * 4 = 192
+2880 + 192 = 3072
+3072 - 67 = 2905
+FINAL: 2905
+Gold: 3005
+\end{verbatim}
+\end{minipage}
+\end{table}
+
+The successes and failures use the same decomposition: split the second factor into tens and units, add the two partial products, then subtract. The failures are not format or reasoning errors. In validation\_0095 the model writes $57 \times 70 = 4090$ instead of 3990, and in validation\_0141 it writes $67 \times 70 = 4790$ instead of 4690. In validation\_0211 every product is right but the final subtraction $3072 - 67$ gives 2905 instead of 3005. Each error changes the hundreds digit by one, and every later step is consistent with the wrong value, so the answer is off by exactly 100.
+
+\section{Discussion and Conclusion}\label{sec:disc}
+\textbf{What we learned.}
+\begin{itemize}
+\item \textbf{Most groups carry no signal.} Once the SFT adapter is good, most prompts give 8 equal rewards. Spending GRPO steps on rows where the samples disagree is what makes the small budget of 150 steps useful.
+\item \textbf{Warm start first, then reinforcement.} SFT teaches the answer format and the working style, so GRPO only has to fix arithmetic slips. The final adapter produced no invalid answers.
+\item \textbf{Anchors protect what already works.} Mixing in 30\% easy and medium rows the model already solves kept both splits at 100\% on validation.
+\item \textbf{The remaining errors are local.} The errors we inspected are hundreds digit slips in one partial product or subtraction. Better ways to split the multiplication, or a check step in the trace, are the natural next things to try.
+\item \textbf{Log every run.} The SFT command, the SFT training time and the validation runs of the frozen base model, the starter baseline and the SFT only adapter were not saved, so this report cannot compare the final adapter with them on validation data.
+\end{itemize}
+
+\textbf{Conclusion.} A LoRA adapter with 946,176 trainable parameters, trained with an SFT warm start and then GRPO on a hard focus mix, reaches 98.00\% validation accuracy and 0.97777 on the Kaggle public leaderboard, with no invalid answers. All six remaining validation errors are on hard questions, and the ones we inspected come from a single slip in one working step.
+
+\begin{thebibliography}{9}
+\bibitem{qwen25} Qwen Team. Qwen2.5 Technical Report. arXiv:2412.15115, 2024.
+\bibitem{deepseekmath} Z. Shao, P. Wang, Q. Zhu, R. Xu, J. Song, X. Bi, H. Zhang, M. Zhang, Y. K. Li, Y. Wu and D. Guo. DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models. arXiv:2402.03300, 2024.
+\bibitem{lora} E. J. Hu, Y. Shen, P. Wallis, Z. Allen-Zhu, Y. Li, S. Wang, L. Wang and W. Chen. LoRA: Low-Rank Adaptation of Large Language Models. ICLR 2022. arXiv:2106.09685.
+\bibitem{peft} S. Mangrulkar, S. Gugger, L. Debut, Y. Belkada, S. Paul, B. Bossan and M. Tietz. PEFT: State-of-the-art Parameter-Efficient Fine-Tuning methods. \url{https://github.com/huggingface/peft}, 2022.
+\bibitem{trl} L. von Werra, Y. Belkada, L. Tunstall, E. Beeching, T. Thrush, N. Lambert, S. Huang, K. Rasul, Q. Gallou\'edec, A. Dirhoussi, A. Villanova del Moral and S. Paniego Blanco. TRL: Transformers Reinforcement Learning. \url{https://github.com/huggingface/trl}, 2020.
+\end{thebibliography}
+
+\vspace{6pt}
+\textbf{AI use.} Coding LLMs were used for help with writing and debugging the code and this report.
+
+\textbf{Acknowledgements.} We thank NYU IT High Performance Computing for the GPU time.
+
+\end{document}

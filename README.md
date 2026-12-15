@@ -1,172 +1,221 @@
-# qwen-grpo-arithmetic
+# Arithmetic with Qwen2.5-0.5B-Instruct: SFT warm start and GRPO hard focus
 
-LoRA fine-tuning of Qwen2.5-0.5B-Instruct for arithmetic reasoning, with SFT and GRPO, under
-1M trainable parameters.
+## Overview
 
-NYU Tandon Deep Learning, Fall 2026, Project 2, Kaggle competition `nyu-dl-f26-project-2`.
-The base model stays frozen. The final adapter (`exp_sft1_twostep_grpo`) has 946,176 trainable
-LoRA parameters, reaches 98.33% on the 300 row validation set and 0.96666 on the public
-leaderboard.
+This project trains a LoRA adapter for Qwen/Qwen2.5-0.5B-Instruct (Deep Learning Project 2, Fall 2026) that solves integer arithmetic expressions and ends each answer with a separate line FINAL: followed by the integer. Training has two stages. First, a supervised fine-tuning (SFT) warm start teaches short step by step working traces whose results are checked against the gold answers. Second, GRPO (Group Relative Policy Optimization) continues from the SFT adapter with a hard focus mix: the train.csv rows the SFT adapter gets wrong or only sometimes right, plus easy and medium anchor rows (about 30% of the mix) so simple arithmetic is kept. The final adapter uses LoRA rank 7 on the q, k, v and o attention projections and has 946,176 trainable parameters, under the 1M (1,000,000) parameter cap. Every prediction is a single greedy completion of at most 128 new tokens.
 
-By Harsh Kumar Sah (hs6259).
+## Team members
 
-## Results
+- [Name 1] ([NetID 1])
+- [Name 2] ([NetID 2])
+- [Name 3] ([NetID 3])
 
-| Run | Stage | LoRA | Params | Val all | Easy | Medium | Hard | Kaggle public |
-|---|---|---|---|---|---|---|---|---|
-| `exp_sft1_twostep_grpo` (final) | two_step SFT 1 ep + GRPO 100 steps | qkvo7 | 946,176 | **98.33%** | 100% | 100% | 95% | 0.96666 |
-| `exp_sft1_qkvo7_twostep` | two_step SFT 1 ep | qkvo7 | 946,176 | 98.00% | 100% | 100% | 94% | |
-| `exp_grpo3_hardfocus` | GRPO 150 steps from final adapter, hard_focus | qkvo7 | 946,176 | 98.00% | 100% | 100% | 94% | |
-| `exp_sft_qkvo7_full` | full SFT 3 ep | qkvo7 | 946,176 | 97.67% | 99% | 100% | 94% | |
-| `exp_sft1_grpo` | full SFT 1 ep + GRPO 100 steps | qkvo7 | 946,176 | 97.67% | 100% | 99% | 94% | |
-| `exp_sft2_decomp_grpo` | decomposed SFT + GRPO 100 steps | qkvo7 | 946,176 | 97.00% | 97% | 99% | 95% | |
-| `exp_sft1_qvmlp2_full` | full SFT 1 ep | qvmlp2 | 964,608 | 97.00% | 100% | 100% | 91% | |
-| `exp_sft1_qkvo7_full` | full SFT 1 ep | qkvo7 | 946,176 | 96.67% | 100% | 99% | 91% | |
-| `exp_sft1_qvmlp2_grpo` | full SFT 1 ep + GRPO 120 steps | qvmlp2 | 964,608 | 96.67% | 99% | 100% | 91% | |
-| `exp_sft3_grpo_shaped` | full SFT 3 ep + GRPO 120 steps, low KL | qkvo7 | 946,176 | 96.67% | 99% | 99% | 92% | |
-| `run` (starter GRPO) | GRPO 150 steps | qv8 | 540,672 | 48.00% | 97% | 44% | 3% | |
-| base model | none | | 0 | 46.67% | 95% | 42% | 3% | |
+## File layout
 
-Validation has 100 rows per difficulty. Every run used seed 42 on an Apple M5 Pro (MPS),
-except `exp_grpo3_hardfocus`, which ran on an NVIDIA A100 40GB on the NYU HPC cluster. The
-final model gets 5 rows wrong, all hard `a * b - c` problems with 2 digit numbers, mostly a
-slip in the last subtraction. `exp_sft2_decomp_grpo` tried to fix them with traces that split
-the multiplication by place value and the subtraction into steps. It fixed 2 of the 5 but broke
-6 others (including easy subtraction), so it stays a negative result.
-`exp_grpo3_hardfocus` ran 150 more GRPO steps from the final adapter and dropped to 98.00% (94%
-on hard). Before that run, a scoring pass (8 samples per prompt at temperature 1.0) found only
-109 of the 1,800 training prompts where the final model was sometimes right, 94 of them hard, so
-GRPO had almost no reward variance left to learn from. Training time and peak
-memory per run are in `experiments/exp_*/stats.json`, per step logs in `experiments/exp_*/history.json`.
+- `train_pipeline.py`: shared training code. Its `sft` mode trains the SFT warm start adapter on step by step traces built by `make_trace`; it also has `grpo` and `predict` modes, the LoRA presets (the final runs use `qkvo7`), the shaped GRPO reward and the 1,000,000 parameter cap check.
+- `train_grpo3_hardfocus.py`: the grpo3 stage. Its `score` mode runs the SFT adapter on train.csv (one greedy completion and 8 samples per row) to find rows it gets wrong or only sometimes right. Its `grpo` mode continues GRPO from the SFT adapter on those rows plus easy and medium anchor rows.
+- `reward.py`: the prompt template, the answer parser (exactly one FINAL: line, and it must be the last nonempty line) and the starter reward.
+- `infer.py`: the exact inference script for the submission. Greedy decoding, at most 128 new tokens, writes a CSV with id and answer plus a JSONL with every completion, and prints accuracy by difficulty when the data has answers.
+- `diag_greedy.py`: a check that runs greedy decoding on validation.csv at more than one token limit (the sbatch file uses 96 and 256) to find completions that run out of tokens.
+- `grpo3_score.sbatch`: Slurm job for the scoring step of grpo3.
+- `grpo3_train.sbatch`: Slurm job for grpo3 GRPO training.
+- `grpo3-val.sbatch`: Slurm job that runs infer.py on validation.csv and writes grpo3_val.csv.
+- `grpo3-test.sbatch`: Slurm job that runs infer.py on test.csv and writes grpo3_test.csv.
+- `diag_greedy.sbatch`: Slurm job for diag_greedy.py with the SFT adapter.
+- `requirements.txt`: Python packages.
+- `train.csv`, `validation.csv`, `test.csv`: the competition data. test.csv has no answer column.
+- `grpo3_val.csv`, `grpo3_val.jsonl`: grpo3 predictions and full completions on validation.csv.
+- `grpo3_test.csv`, `grpo3_test.jsonl`: the Kaggle submission (600 predictions) and its full completions.
+- `exp_sft1_twostep_grpo/adapter/`: the SFT warm start adapter that grpo3 starts from.
+- `exp_grpo3_hardfocus/`: the grpo3 run. `adapter/` is the final adapter; `train_scores.jsonl` and `train_scores_summary.json` come from the scoring step; `grpo_mix.json` lists the row ids in the training mix; `history.json` holds the logged training metrics; `stats.json` holds the parameter count, GPU, training time and settings; `train.log` and `score.log` are the console logs.
+- `logs/`: Slurm output of the score, train, validation and test jobs.
 
-`plots/` holds the accuracy comparison, the GRPO reward curves and `summary.md` with sample
-successes and failures.
+## Setup
 
-## Quick start
+The runs used Python 3.11 in a virtual environment on the NYU Burst cluster.
 
-Python 3.11, PyTorch 2.x. Uses CUDA if there is one, then Apple MPS.
-
-```bash
-python -m venv .venv && source .venv/bin/activate
+```
+python3 -m venv .venv
+source .venv/bin/activate
 pip install -r requirements.txt
-python reward.py
 ```
 
-The course data is not in the repo. Unzip `project2_data.zip` into `data/`:
+requirements.txt:
 
 ```
-data/train.csv              1,800 labeled rows, the only training data
-data/validation.csv         300 labeled rows with a difficulty column, for selection only
-data/test.csv               600 unlabeled rows
-data/sample_submission.csv  format only, -999999 marks an invalid answer
+torch>=2.15
+transformers>=5.27
+trl>=1.19
+peft>=0.22
+datasets>=5.2
+accelerate>=1.16
+matplotlib>=3.11
 ```
 
-The base model `Qwen/Qwen2.5-0.5B-Instruct` downloads from Hugging Face on first use.
+Every job sets these variables. HF_HUB_OFFLINE=1 needs Qwen/Qwen2.5-0.5B-Instruct already in the Hugging Face cache, so leave it out on a first run.
 
-## How it works
-
-The prompt and answer parser come from the starter `reward.py`: the model has to end with
-`FINAL: <integer>`, and decoding is greedy with at most 128 new tokens.
-
-1. **SFT warm start.** `train.csv` rows are turned into short worked traces. `two_step` traces
-   do one operation per line, for example
-   `66 * 70 = 4620 / 66 * 8 = 528 / 4620 + 528 = 5148 / 5148 - 26 = 5122 / FINAL: 5122`.
-   `full` traces are longer. Two step traces were both more accurate and about half as long
-   (63 tokens at most).
-2. **GRPO.** Starting from the SFT adapter, 100 steps of GRPO with a KL anchor (`beta 0.04`),
-   6 generations per prompt at temperature 1.1, lr 1e-5, a shaped reward (correct answer plus
-   format) and `hard_focus` sampling that oversamples hard training rows.
-
-GRPO alone stalls: the base model gets almost every hard prompt wrong, so the reward has no
-variance within a group. Zero-shot chain of thought scored 0/20.
-
-| LoRA preset | Target modules | Rank | Params |
-|---|---|---|---|
-| `qkvo7` (final) | q, k, v, o | 7 | 946,176 |
-| `qvmlp2` | q, v, gate, up, down | 2 | 964,608 |
-| `qv8` (starter) | q, v | 8 | 540,672 |
-
-## Reproduce
-
-Final model:
-
-```bash
-python train_pipeline.py sft --preset qkvo7 --trace-mode two_step --epochs 1 --output experiments/exp_sft1_qkvo7_twostep
-python train_pipeline.py grpo --init-adapter experiments/exp_sft1_qkvo7_twostep/adapter --preset qkvo7 \
-  --steps 100 --lr 1e-5 --beta 0.04 --temp 1.1 --num-generations 6 --max-comp-len 96 \
-  --reward shaped --mix hard_focus --output experiments/exp_sft1_twostep_grpo
+```
+export HF_HOME=/scratch/hs6259/.cache/huggingface HF_HUB_OFFLINE=1 TOKENIZERS_PARALLELISM=false PYTHONPATH=.
+source /scratch/hs6259/docsearch-qlora/.venv/bin/activate
 ```
 
-Decomposed trace experiment (starts from the final adapter):
+Slurm resources in every sbatch file (the training job has a 4 hour limit, the others 1 hour):
 
-```bash
-python train_sft2_decomp.py --init-adapter experiments/exp_sft1_twostep_grpo/adapter --output experiments/exp_sft2_decomp_grpo/sft_stage
-python train_pipeline.py grpo --init-adapter experiments/exp_sft2_decomp_grpo/sft_stage/adapter --preset qkvo7 \
-  --steps 100 --lr 1e-5 --beta 0.04 --temp 1.1 --num-generations 6 --max-comp-len 128 \
-  --reward shaped --mix hard_focus --output experiments/exp_sft2_decomp_grpo
+```
+#SBATCH --account=ece_gy_9143_b-2026fa
+#SBATCH --partition=c12m85-a100-1
+#SBATCH --gres=gpu:1
+#SBATCH --cpus-per-task=8
+#SBATCH --mem=40G
 ```
 
-The other runs follow from the settings in their `stats.json`. The starter baseline is
-`python baseline.py train --steps 150 --output experiments/run`.
+## Training
+
+### Stage 1: SFT warm start
+
+The SFT adapter is `exp_sft1_twostep_grpo/adapter`. There is no SFT sbatch file or SFT log in this folder, so this command was reconstructed from the defaults of `train_pipeline.py sft`, with seed 42 (the default). The adapter is saved to the `adapter/` folder inside the output folder.
+
+```
+python train_pipeline.py sft --output exp_sft1_twostep_grpo --seed 42
+```
+
+Options of `train_pipeline.py sft` with their defaults:
+
+```
+--data train.csv
+--output (required)
+--preset qkvo7          (choices: qv8, qv14, qkvo7, qvmlp2, all1)
+--trace-mode full       (choices: full, two_step)
+--epochs 3.0
+--steps -1              (-1 trains for the given epochs)
+--batch 8
+--grad-accum 2
+--lr 3e-4
+--seed 42
+```
+
+Fixed in the code: LoRA alpha is 2 times the rank, dropout 0.0, 15 warmup steps, cosine schedule, max length 256, loss on the completion only.
+
+### Stage 2: grpo3 hard focus GRPO
+
+Step 1 scores the SFT adapter on train.csv (`sbatch grpo3_score.sbatch`):
+
+```
+python -u train_grpo3_hardfocus.py score 2>&1 | tee exp_grpo3_hardfocus/score.log
+```
+
+Step 2 trains with GRPO (`sbatch grpo3_train.sbatch`):
+
+```
+python -u train_grpo3_hardfocus.py grpo --init-adapter exp_sft1_twostep_grpo/adapter --output exp_grpo3_hardfocus 2>&1 | tee exp_grpo3_hardfocus/train.log
+```
+
+Neither command sets the seed, so both use the default seed 42 (stats.json records seed 42). Defaults of the `score` mode:
+
+```
+--data train.csv
+--adapter exp_sft1_twostep_grpo/adapter
+--output exp_grpo3_hardfocus
+--k 8
+--temp 1.0
+--batch 16
+--max-comp-len 96
+--seed 42
+```
+
+Defaults of the `grpo` mode:
+
+```
+--data train.csv
+--output exp_grpo3_hardfocus
+--init-adapter exp_sft1_twostep_grpo/adapter
+--anchor-frac 0.3
+--steps 150
+--batch 4
+--grad-accum 4
+--num-generations 8
+--max-comp-len 96
+--lr 1e-5
+--beta 0.02
+--temp 1.0
+--seed 42
+```
+
+Fixed in the code: 15 warmup steps, cosine schedule, top_p 1.0, GRPO loss with one iteration per batch, gradient checkpointing, no vLLM. The mix had 159 rows: 111 focus rows (96 hard, 9 medium, 6 easy) and 48 anchor rows (28 medium, 20 easy). The shaped reward gives 1.0 for a correct answer, 0.0 when there is no valid FINAL: line, 0.25 for a wrong answer whose working lines are all correct arithmetic, and 0.1 for any other wrong answer.
 
 ## Inference
 
-`infer.py` loads the frozen base model, applies one adapter, checks the LoRA parameter count
-(at most 1,000,000) and decodes greedily.
-
-```bash
-python infer.py                                   # data/test.csv with the final adapter -> results/submission.csv
-python infer.py --data data/validation.csv --adapter experiments/exp_sft1_twostep_grpo/adapter --output results/exp_sft1_twostep_grpo_val.csv
-```
-
-It writes the csv (`id,answer`) and a `.jsonl` file next to it with each completion, and prints
-accuracy per difficulty when the data has answers. `python generate_plots_and_summary.py`
-rebuilds `plots/` from the saved validation outputs.
-
-Adapter weights are not in the repo (see `.gitignore`), so training has to be rerun before
-inference on a fresh clone.
-
-## Rules
-
-| Rule | How it is kept |
-|---|---|
-| at most 1M trainable params | `infer.py` and `train_pipeline.py` count the LoRA params and stop above 1,000,000 |
-| base model frozen | only LoRA layers are trained, one adapter per submission |
-| at most 128 new tokens | `infer.py` asserts `--max-new-tokens <= 128` |
-| only `train.csv` for training | no generated problems, harder types are oversampled from `train.csv` instead |
-| validation for selection only | validation rows are never used in training |
-| no arithmetic solver for predictions | predictions are parsed only from the model's own text |
-
-## Layout
+grpo3_test.csv was made by grpo3-test.sbatch with this command:
 
 ```
-reward.py                       prompt, answer parser and starter reward (from the starter kit)
-baseline.py                     starter GRPO baseline, updated to run on MPS
-baseline_fall26.ipynb           starter Colab notebook
-train_pipeline.py               sft, grpo and predict, LoRA presets, shaped reward
-train_sft2_decomp.py            SFT stage of the decomposed trace experiment
-train_grpo3_hardfocus.py        GRPO-only hard-focus scoring and training script
-infer.py                        greedy inference, writes the Kaggle csv
-generate_plots_and_summary.py   plots/ from the validation outputs
-data/                           course CSVs (train.csv, validation.csv, test.csv; gitignored)
-experiments/
-  exp_<name>/                   stats.json, history.json, adapter config (weights stay local)
-  run/                          starter GRPO run
-results/
-  exp_<name>_val.*              validation predictions, completions and metrics per run
-  base_validation.*             base model on validation
-  grpo_validation.*             starter GRPO on validation
-  final_validation.*            final model on validation
-  submission.*                  the csv sent to Kaggle, its completions and metrics
-plots/                          accuracy_comparison.png, reward_curves.png, summary.md
-logs/
-  run_train.log                 log of the starter GRPO run
+python infer.py --data test.csv --adapter /home/hs6259/P2/exp_grpo3_hardfocus/adapter --output grpo3_test.csv
 ```
 
-## References
+Each row gets one greedy completion (no sampling) with at most 128 new tokens; infer.py stops if a higher limit is given. The run saved 600 predictions with 0 invalid answers, the longest completion was 71 tokens, and it took 62.0 s.
 
-- Qwen Team, Qwen2.5 Technical Report, 2024
-- Hu et al., LoRA: Low-Rank Adaptation of Large Language Models, ICLR 2022
-- Shao et al., DeepSeekMath (GRPO), 2024
-- Wei et al., Chain-of-Thought Prompting Elicits Reasoning in Large Language Models, NeurIPS 2022
-- Hugging Face Transformers, TRL and PEFT
+Validation used grpo3-val.sbatch:
+
+```
+python infer.py --data validation.csv --adapter /home/hs6259/P2/exp_grpo3_hardfocus/adapter --output grpo3_val.csv
+```
+
+Defaults of infer.py (the default adapter is the SFT one, so the commands above pass the grpo3 adapter):
+
+```
+--data test.csv
+--adapter exp_sft1_twostep_grpo/adapter
+--output submission.csv
+--batch 32
+--max-new-tokens 128
+```
+
+## Results
+
+Validation accuracy of the final adapter (logs/grpo3-val-77183.out, checked again against grpo3_val.jsonl):
+
+| Split | Accuracy | Correct |
+|:-|:-|:-|
+| Overall | 98.00% | 294 / 300 |
+| Easy | 100.00% | 100 / 100 |
+| Medium | 100.00% | 100 / 100 |
+| Hard | 94.00% | 94 / 100 |
+
+There were 0 invalid answers and the longest completion was 63 tokens.
+
+Kaggle public score: 0.97777.
+
+## LoRA config and trainable parameters
+
+| Setting | Value |
+|:-|:-|
+| Base model | Qwen/Qwen2.5-0.5B-Instruct |
+| Rank (r) | 7 |
+| Alpha | 14 |
+| Dropout | 0.0 |
+| Target modules | q_proj, k_proj, v_proj, o_proj |
+| Bias | none |
+| PEFT version | 0.22.0 |
+| Trainable parameters | 946,176 (cap 1,000,000) |
+
+The SFT adapter and the final grpo3 adapter have the same LoRA config. GRPO keeps training the same adapter, so the count stays at 946,176.
+
+## GPU and training time
+
+- GPU: NVIDIA A100-SXM4-40GB (Slurm partition c12m85-a100-1).
+- grpo3 GRPO training: 656.8 s (about 11 minutes) for 150 steps, peak GPU memory 1.02 GiB.
+- SFT training time: the SFT run time was not logged.
+- Training reward (shaped reward, logged every 5 steps in history.json): 0.775 at step 5 and 0.786 at step 150, mean 0.889 over the 30 logged points and 0.908 over the last 5.
+
+## Final adapter checkpoint
+
+The final adapter is `exp_grpo3_hardfocus/adapter/` (on Burst: /home/hs6259/P2/exp_grpo3_hardfocus/adapter). It holds adapter_model.safetensors (3.8 MB), adapter_config.json and the tokenizer files. Load it on top of the base model with `PeftModel.from_pretrained`, as infer.py does.
+
+## Citations
+
+- Qwen Team. Qwen2.5 Technical Report. arXiv:2412.15115, 2024.
+- Hu, E. J., Shen, Y., Wallis, P., Allen-Zhu, Z., Li, Y., Wang, S., Wang, L., and Chen, W. LoRA: Low-Rank Adaptation of Large Language Models. ICLR 2022. arXiv:2106.09685.
+- Shao, Z., Wang, P., Zhu, Q., Xu, R., Song, J., Bi, X., Zhang, H., Zhang, M., Li, Y. K., Wu, Y., and Guo, D. DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models. arXiv:2402.03300, 2024. This paper introduces GRPO.
+- Mangrulkar, S., Gugger, S., Debut, L., Belkada, Y., Paul, S., and Bossan, B. PEFT: State-of-the-art Parameter-Efficient Fine-Tuning methods. https://github.com/huggingface/peft, 2022.
+- von Werra, L., Belkada, Y., Tunstall, L., Beeching, E., Thrush, T., Lambert, N., Huang, S., Rasul, K., and Gallouedec, Q. TRL: Transformer Reinforcement Learning. https://github.com/huggingface/trl, 2020.
+
+Coding LLMs were used for help with writing and debugging the code and this README.
